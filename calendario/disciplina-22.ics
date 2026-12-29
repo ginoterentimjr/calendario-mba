@@ -1,0 +1,35 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gino Terentim//MBA GEV//PT
+CALSCALE:GREGORIAN
+X-WR-CALNAME:MBA Gestão Estratégica de Valor
+BEGIN:VEVENT
+UID:aula-22@mba.ginoterentim.com
+DTSTAMP:20261229T200000Z
+SUMMARY:MBA · Aula ao vivo: Gestão Baseada em Valor
+DESCRIPTION:Docente: Luciana Freitas Enei  Oliveira\nPrazo de entrega: 28
+ /02/2027
+DTSTART:20270223T220000Z
+DTEND:20270224T010000Z
+END:VEVENT
+BEGIN:VEVENT
+UID:gravada-22@mba.ginoterentim.com
+DTSTAMP:20261229T200000Z
+SUMMARY:MBA · Conteúdo gravado liberado: Gestão Baseada em Valor
+DESCRIPTION:Docente: Luciana Freitas Enei  Oliveira\nPrazo de entrega: 28
+ /02/2027
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:entrega-22@mba.ginoterentim.com
+DTSTAMP:20261229T200000Z
+SUMMARY:MBA · Prazo de entrega: Gestão Baseada em Valor
+DESCRIPTION:Docente: Luciana Freitas Enei  Oliveira\nPrazo de entrega: 28
+ /02/2027
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

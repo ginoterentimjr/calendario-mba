@@ -1,0 +1,33 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gino Terentim//MBA GEV//PT
+CALSCALE:GREGORIAN
+X-WR-CALNAME:MBA Gestão Estratégica de Valor
+BEGIN:VEVENT
+UID:aula-33@mba.ginoterentim.com
+DTSTAMP:20261229T200000Z
+SUMMARY:MBA · Aula ao vivo: Valor do Indivíduo para a Sociedade
+DESCRIPTION:Docente: Carol Shinoda\nPrazo de entrega: 01/08/2027
+DTSTART:20270727T220000Z
+DTEND:20270728T010000Z
+END:VEVENT
+BEGIN:VEVENT
+UID:gravada-33@mba.ginoterentim.com
+DTSTAMP:20261229T200000Z
+SUMMARY:MBA · Conteúdo gravado liberado: Valor do Indivíduo para a Soc
+ iedade
+DESCRIPTION:Docente: Carol Shinoda\nPrazo de entrega: 01/08/2027
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270721
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:entrega-33@mba.ginoterentim.com
+DTSTAMP:20261229T200000Z
+SUMMARY:MBA · Prazo de entrega: Valor do Indivíduo para a Sociedade
+DESCRIPTION:Docente: Carol Shinoda\nPrazo de entrega: 01/08/2027
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

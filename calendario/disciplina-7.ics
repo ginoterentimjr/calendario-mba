@@ -1,0 +1,35 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gino Terentim//MBA GEV//PT
+CALSCALE:GREGORIAN
+X-WR-CALNAME:MBA Gestão Estratégica de Valor
+BEGIN:VEVENT
+UID:aula-7@mba.ginoterentim.com
+DTSTAMP:20261229T200000Z
+SUMMARY:MBA · Aula ao vivo: Valor do Tempo
+DESCRIPTION:Docente: Thiago Gomes do Nascimento\nPrazo de entrega: 12/07/
+ 2026
+DTSTART:20260707T220000Z
+DTEND:20260708T010000Z
+END:VEVENT
+BEGIN:VEVENT
+UID:gravada-7@mba.ginoterentim.com
+DTSTAMP:20261229T200000Z
+SUMMARY:MBA · Conteúdo gravado liberado: Valor do Tempo
+DESCRIPTION:Docente: Thiago Gomes do Nascimento\nPrazo de entrega: 12/07/
+ 2026
+DTSTART;VALUE=DATE:20260630
+DTEND;VALUE=DATE:20260701
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:entrega-7@mba.ginoterentim.com
+DTSTAMP:20261229T200000Z
+SUMMARY:MBA · Prazo de entrega: Valor do Tempo
+DESCRIPTION:Docente: Thiago Gomes do Nascimento\nPrazo de entrega: 12/07/
+ 2026
+DTSTART;VALUE=DATE:20260712
+DTEND;VALUE=DATE:20260713
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

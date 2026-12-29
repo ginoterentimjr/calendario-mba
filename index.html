@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Calendário do MBA</title>
+<meta name="claude:search" content="Calendário oficial do MBA em Gestão Estratégica de Valor, com todas as disciplinas, datas, docentes e ementas. Permite buscar, filtrar por trilha, ver por lista ou por mês, abrir a ementa de cada disciplina, baixar fundos para Zoom e montar um plano de estudos. Visual em areia, creme e azul-noite.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Calendário, ementas, fundos para Zoom e plano de estudos do MBA em Gestão Estratégica de Valor.">
+<meta name="theme-color" content="#dfc49b">
+<link rel="icon" href="assets/marca/mba.png">
+<link rel="preload" href="assets/fontes/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+  <nav class="barra" aria-label="Principal">
+    <a class="marca" href="#calendario"><img src="assets/marca/gino-terentim.png" alt="Gino Terentim, Rethinking Learning" width="720" height="142"></a>
+    <button class="abrir" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+    <div class="links" id="links">
+      <a href="#calendario">Calendário</a>
+      <a href="#jornada">Jornada</a>
+      <a href="#fundos-zoom">Fundos para Zoom</a>
+      <a href="#plano-de-estudos">Plano de estudos</a>
+      <a class="bt linha" href="https://mba.ginoterentim.com/">Site do MBA</a>
+      <a class="bt ouro" href="https://mba.ginoterentim.com/aluno/login">Área do Aluno</a>
+    </div>
+  </nav>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+<div data-vista="calendario">
+  <section class="abre faixa">
+    <div class="abre-texto">
+      <h1>Calendário do MBA em <em>Gestão Estratégica de Valor</em></h1>
+      <p>Datas, docentes e ementas das 37 disciplinas, da Aula Magna à última entrega.</p>
+      <p class="acoes"><a class="bt tinta" href="#disciplinas" data-rolar="disciplinas">Ver as disciplinas</a>
+      <a class="bt linha" href="calendario/mba-calendario-completo.ics" download>Adicionar à minha agenda</a></p>
+    </div>
+    <div id="proxima"></div>
+    <dl class="numeros" id="numeros"></dl>
+  </section>
+
+  <section class="faixa creme" id="disciplinas">
+    <div class="cab"><h2>Disciplinas e datas</h2><div id="avisos" class="avisos"></div></div>
+    <div class="ferramentas">
+      <label class="busca"><span class="so-leitor">Buscar disciplina, trilha ou docente</span><input id="busca" type="search" placeholder="Buscar disciplina, trilha ou docente" autocomplete="off"></label>
+      <div class="modo" role="group" aria-label="Forma de exibição"><button id="modo-lista" aria-pressed="true">Lista</button><button id="modo-mes" aria-pressed="false">Mês</button></div>
+    </div>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar por trilha"></div>
+    <div id="lista" aria-live="polite"></div>
+  </section>
+
+  <section class="faixa branco" id="sec-jornada">
+    <div class="cab"><h2>Jornada de Valor</h2><p>Cada disciplina soma 10 horas, distribuídas em cinco momentos.</p></div>
+    <ol class="jornada" id="jornada-lista"></ol>
+  </section>
+
+  <section class="faixa noite chamada">
+    <div><h2>Fundos para Zoom</h2><p>27 fundos do MBA, dos discretos aos bem-humorados, prontos para baixar.</p><a class="bt ouro" href="#fundos-zoom">Escolher um fundo</a></div>
+    <div class="leque" id="leque" aria-hidden="true"></div>
+  </section>
+</div>
+
+<div data-vista="fundos-zoom" hidden>
+  <section class="faixa noite pagina">
+    <h1>Fundos para <em>Zoom</em></h1>
+    <p>Escolha a imagem, baixe e use nas aulas ao vivo. Toque na imagem para ver em tamanho maior.</p>
+    <div class="filtros" id="filtros-fundos" role="group" aria-label="Filtrar por coleção"></div>
+    <div class="fundos" id="fundos"></div>
+  </section>
+  <section class="faixa creme">
+    <h2>Como usar no Zoom</h2>
+    <ol class="passos">
+      <li><strong>Baixe a imagem.</strong> O PNG é o arquivo original. O JPG é mais leve, indicado para quem usa o celular ou uma conexão lenta.</li>
+      <li><strong>Abra as configurações do Zoom.</strong> No computador, entre em Configurações e depois em Plano de fundo e efeitos.</li>
+      <li><strong>Adicione a imagem.</strong> Use o botão de adicionar imagem, selecione o arquivo e confira o enquadramento antes da aula.</li>
+    </ol>
+    <p class="nota">A prévia do Zoom pode mostrar o texto espelhado para você. Os demais participantes veem a imagem na posição correta.</p>
+  </section>
+</div>
+
+<div data-vista="plano-de-estudos" hidden>
+  <section class="faixa pagina areia">
+    <h1>Meu plano de <em>estudos</em></h1>
+    <p>Sete perguntas rápidas. O plano usa as suas respostas e as datas oficiais do calendário.</p>
+  </section>
+  <section class="faixa creme"><div id="plano"></div></section>
+</div>
+
+<div data-vista="ementa" hidden><article id="ementa"></article></div>
+
+</main>
+
+<footer class="faixa noite rodape">
+  <img src="assets/marca/mba.png" alt="Gino Terentim, MBA Gestão Estratégica de Valor" loading="lazy">
+  <div>
+    <p>As datas apresentadas estão sujeitas a alterações. Qualquer mudança será comunicada previamente aos alunos.</p>
+    <p>Aulas especiais com professores convidados poderão ser incluídas ao longo do curso.</p>
+  </div>
+  <ul>
+    <li><a href="https://mba.ginoterentim.com/">mba.ginoterentim.com</a></li>
+    <li><a href="mailto:contato@ginoterentim.com">contato@ginoterentim.com</a></li>
+    <li><a href="https://wa.me/556192932356">WhatsApp (61) 99293-2356</a></li>
+  </ul>
+</footer>
+
+<dialog id="detalhe" aria-labelledby="detalhe-nome"></dialog>
+<dialog id="ampliada" aria-label="Fundo ampliado"></dialog>
+
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
