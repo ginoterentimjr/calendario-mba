@@ -46,5 +46,27 @@ const itens = (l, tag, c) => l?.length ? `<${tag} class="${c || ''}">${l.map(x =
 const par = s => s ? String(s).split(/\n+/).map(x => `<p>${e(x)}</p>`).join('') : '';
 const ementaHTML = c => `${c.resumo ? `<div class="resumo">${par(c.resumo)}</div>` : ''}${sec('Objetivo geral', par(c.objetivoGeral))}${sec('Objetivos específicos', itens(c.objetivosEspecificos, 'ul'))}${sec('Conteúdo programático', itens(c.conteudoProgramatico, 'ol'))}${sec('Metodologia', par(c.metodologia))}${sec('Avaliação', par(c.avaliacao))}${sec('Bibliografia', itens(c.bibliografia, 'ul', 'biblio'))}`;
 const temEmenta = d => d.status === 'aprovada' && !!(d.ementa || d.original);
-window.MBA = {e, MES, DIA, data, br, curta, mais, iso, deIso, slug, semAcento, derivar, gerarDatas, ics, ementaHTML, temEmenta};
+/* Consulta usada pela área do aluno e pela Pionira, no mesmo formato da API antiga (/api/public/*). Sempre a Turma 1. */
+const apiPublica = c => {
+  const nomeT = new Map(c.trilhas.map(t => [t.id, t.nome]));
+  const ds = c.disciplinas.map(d => ({id: d.id, numero: d.numero, nome: d.nome, trilhaId: d.trilha, trilhaNome: d.trilha === 0 ? 'Abertura' : nomeT.get(d.trilha) || 'Desconhecida', descricao: d.descricao || null,
+    datas: {aulaGravada: d.gravada || '', aulaAoVivo: d.aoVivo || '', diaSemana: d.dia || '', horario: d.horario || '19h00-22h00', periodoAtividades: d.atividades || '', prazoEntrega: d.entrega || ''},
+    isFeriado: !!d.remarcada, observacao: d.obs || null, docente: {nome: d.docente || 'A informar', temFoto: !!d.foto, linkedin: d.linkedin || null},
+    ementa: d.status && d.status !== 'pendente' ? {status: d.status, nomeArquivo: (d.original || d.pdf || '').split('/').pop() || null, tipoArquivo: null, uploadPor: null, uploadData: null, observacao: null, conteudoEstruturado: d.ementa ? {disciplina: d.nome, trilha: d.trilha === 0 ? 'Abertura' : nomeT.get(d.trilha), docente: d.docente || '', ...d.ementa} : null, temArquivo: !!(d.original || d.pdf)} : null}));
+  const i = c.info, com = f => ds.filter(f).length, conf = d => d.docente.nome !== 'A informar', aprov = d => d.ementa?.status === 'aprovada';
+  const info = {nomeCurso: 'MBA em Gestão Estratégica de Valor', cargaHoraria: i.totalHoras + 'h', duracao: i.duracao, totalDisciplinas: i.totalDisciplinas, totalTrilhas: c.trilhas.length, dataInicio: i.inicio, dataTermino: i.termino, dataInicioCurto: i.inicioCurto, dataTerminoCurto: i.terminoCurto, formato: i.formato, recesso: i.recesso, feriados: i.feriados};
+  const ts = c.trilhas.map(t => ({id: t.id, numero: t.numero ?? t.id, nome: t.nome, descricao: t.descricao || '', cor: t.cor || {1: '#FF5500', 2: '#4ECDC4', 3: '#45B7D1', 4: '#96CEB4', 5: '#DDA0DD'}[t.id] || '#C4A35A', disciplinas: ds.filter(d => d.trilhaId === t.id)}));
+  const doc = new Map(); for (const d of ds) { const n = d.docente.nome; if (!doc.has(n)) doc.set(n, {...d.docente, disciplinas: []}); doc.get(n).disciplinas.push({id: d.id, nome: d.nome, trilhaNome: d.trilhaNome, dataAulaAoVivo: d.datas.aulaAoVivo}); }
+  const docentes = [...doc.values()].sort((a, b) => a.nome === 'A informar' ? 1 : b.nome === 'A informar' ? -1 : a.nome.localeCompare(b.nome, 'pt-BR'));
+  const ementas = ds.filter(d => d.ementa).map(d => ({disciplinaId: d.id, disciplinaNome: d.nome, trilhaId: d.trilhaId, trilhaNome: d.trilhaNome, docente: d.docente.nome, ...d.ementa}));
+  const r = {sucesso: true}, p = 'api/public/';
+  return {
+    [p + 'cronograma.json']: {...r, dados: {infoGeral: info, jornadaValor: c.jornada, abertura: ds.filter(d => d.trilhaId === 0), trilhas: ts, resumo: {totalDisciplinas: ds.length, totalComEmenta: com(d => d.ementa), totalEmentasAprovadas: com(aprov), totalComDocente: com(conf), totalComFoto: com(d => d.docente.temFoto)}}},
+    [p + 'disciplinas.json']: {...r, total: ds.length, dados: ds},
+    [p + 'trilhas.json']: {...r, total: ts.length, dados: ts.map(t => ({...t, totalDisciplinas: t.disciplinas.length, totalEmentasAprovadas: t.disciplinas.filter(aprov).length, totalComDocente: t.disciplinas.filter(conf).length}))},
+    [p + 'ementas.json']: {...r, total: ementas.length, dados: ementas},
+    [p + 'docentes.json']: {...r, total: docentes.length, totalConfirmados: docentes.filter(d => d.nome !== 'A informar').length, totalPendentes: doc.get('A informar')?.disciplinas.length || 0, dados: docentes},
+    [p + 'info.json']: {...r, dados: {...info, jornadaValor: c.jornada}}};
+};
+window.MBA = {apiPublica, e, MES, DIA, data, br, curta, mais, iso, deIso, slug, semAcento, derivar, gerarDatas, ics, ementaHTML, temEmenta};
 })();

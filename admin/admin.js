@@ -19,7 +19,7 @@ const confirmar = (t, txt, ok, f) => { janela(d2, '', t, `<p>${txt}</p>`, `<butt
 const ocupado = async (b, txt, f) => { const a = b?.innerHTML; if (b) { b.disabled = true; b.textContent = txt; } try { return await f(); } catch (x) { console.error(x); recado(x.message, true); return undefined; } finally { if (b?.isConnected) { b.disabled = false; b.innerHTML = a; } } };
 
 /* ---------- gravação ---------- */
-const salvar = async (mensagem, mudar, arquivos) => { const id = cal.id; const js = await repo.gravar(`${cal.nome}: ${mensagem}`, async ler => { const c = await ler(camCal(id)); mudar(c); return {[camCal(id)]: c}; }, arquivos); cal = js[camCal(id)]; };
+const salvar = async (mensagem, mudar, arquivos) => { const id = cal.id; const js = await repo.gravar(`${cal.nome}: ${mensagem}`, async ler => { const c = await ler(camCal(id)); mudar(c); return {[camCal(id)]: c, ...(id === 'turma-1' ? MBA.apiPublica(c) : {})}; }, arquivos); cal = js[camCal(id)]; };
 const salvarIndice = async (mensagem, mudar) => { const js = await repo.gravar(mensagem, async ler => { const i = await ler('turmas/indice.json'); mudar(i); return {'turmas/indice.json': i}; }); indice = js['turmas/indice.json']; };
 const feito = t => recado(t + (repo.demo ? ' (demonstração: nada foi gravado no site)' : ' O site atualiza em cerca de um minuto.'));
 

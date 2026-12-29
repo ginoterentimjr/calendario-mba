@@ -10,3 +10,4 @@ Site público (`index.html`) e painel administrativo (`admin/`).
 - `fundos-zoom/`: fundos e respectivo índice.
 
 As datas da Turma 1 estão protegidas (`info.datasProtegidas`). Não alterar sem autorização do Gino.
+- `api/public/*.json`: consulta no formato da API antiga do Manus (área do aluno e Pionira). O painel regrava estes arquivos a cada alteração da Turma 1.

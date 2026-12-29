@@ -1,0 +1,61 @@
+{
+ "sucesso": true,
+ "dados": {
+  "nomeCurso": "MBA em Gestão Estratégica de Valor",
+  "cargaHoraria": "380h",
+  "duracao": "18 meses",
+  "totalDisciplinas": 37,
+  "totalTrilhas": 5,
+  "dataInicio": "Quarta, 22 de Abril de 2026",
+  "dataTermino": "Quinta, 21 de Outubro de 2027",
+  "dataInicioCurto": "22/04/2026",
+  "dataTerminoCurto": "21/10/2027",
+  "formato": "Quinzenal (14 dias entre aulas)",
+  "recesso": {
+   "inicio": "14/12/2026",
+   "fim": "04/01/2027"
+  },
+  "feriados": [
+   {
+    "data": "09/02/2027",
+    "nome": "Carnaval",
+    "aulaRemarcada": "10/02/2027"
+   },
+   {
+    "data": "07/09/2027",
+    "nome": "Independência do Brasil",
+    "aulaRemarcada": "08/09/2027"
+   }
+  ],
+  "jornadaValor": {
+   "total": 10,
+   "componentes": [
+    {
+     "nome": "Aula Gravada",
+     "horas": 2,
+     "icone": "Video"
+    },
+    {
+     "nome": "Aula ao Vivo",
+     "horas": 3,
+     "icone": "Radio"
+    },
+    {
+     "nome": "Leitura & Aprofundamento",
+     "horas": 2,
+     "icone": "BookOpen"
+    },
+    {
+     "nome": "Quizzes, Missões & Consolidação",
+     "horas": 1,
+     "icone": "Target"
+    },
+    {
+     "nome": "Práticas & Trabalhos em Grupo",
+     "horas": 2,
+     "icone": "Users"
+    }
+   ]
+  }
+ }
+}

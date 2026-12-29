@@ -5,27 +5,37 @@
   {
    "id": 1,
    "nome": "Fundamentos Estratégicos do Valor",
-   "descricao": "Criação de valor econômico e financeiro como base para decisões melhores."
+   "descricao": "Criação de valor econômico e financeiro como base para decisões melhores.",
+   "cor": "#FF5500",
+   "numero": 1
   },
   {
    "id": 2,
    "nome": "Valor para Clientes, Usuários e Produtos",
-   "descricao": "Estratégias centradas nas pessoas, nas necessidades e nas propostas de valor."
+   "descricao": "Estratégias centradas nas pessoas, nas necessidades e nas propostas de valor.",
+   "cor": "#4ECDC4",
+   "numero": 2
   },
   {
    "id": 3,
    "nome": "Projetos e Governança de Valor",
-   "descricao": "Gestão de projetos, processos e execução orientada a resultados."
+   "descricao": "Gestão de projetos, processos e execução orientada a resultados.",
+   "cor": "#45B7D1",
+   "numero": 3
   },
   {
    "id": 4,
    "nome": "Valor Social e Sustentável",
-   "descricao": "Impacto social, sustentabilidade e ética no centro da estratégia."
+   "descricao": "Impacto social, sustentabilidade e ética no centro da estratégia.",
+   "cor": "#96CEB4",
+   "numero": 4
   },
   {
    "id": 5,
    "nome": "Valor Humano e Organizacional",
-   "descricao": "Desenvolvimento humano, colaboração e capital intelectual."
+   "descricao": "Desenvolvimento humano, colaboração e capital intelectual.",
+   "cor": "#DDA0DD",
+   "numero": 5
   }
  ],
  "info": {

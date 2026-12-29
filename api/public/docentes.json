@@ -1,0 +1,362 @@
+{
+ "sucesso": true,
+ "total": 18,
+ "totalConfirmados": 18,
+ "totalPendentes": 0,
+ "dados": [
+  {
+   "nome": "Bruno Baranda",
+   "temFoto": true,
+   "linkedin": "https://www.linkedin.com/in/brunobaranda/",
+   "disciplinas": [
+    {
+     "id": 4,
+     "nome": "Valor aos Stakeholders",
+     "trilhaNome": "Fundamentos Estratégicos do Valor",
+     "dataAulaAoVivo": "26/05/2026"
+    },
+    {
+     "id": 12,
+     "nome": "Valor do Produto",
+     "trilhaNome": "Valor para Clientes, Usuários e Produtos",
+     "dataAulaAoVivo": "15/09/2026"
+    }
+   ]
+  },
+  {
+   "nome": "Carol Shinoda",
+   "temFoto": true,
+   "linkedin": "https://www.linkedin.com/in/ana-carolina-shinoda/",
+   "disciplinas": [
+    {
+     "id": 33,
+     "nome": "Valor do Indivíduo para a Sociedade",
+     "trilhaNome": "Valor Humano e Organizacional",
+     "dataAulaAoVivo": "27/07/2027"
+    }
+   ]
+  },
+  {
+   "nome": "Felipe Bismarchi",
+   "temFoto": true,
+   "linkedin": null,
+   "disciplinas": [
+    {
+     "id": 27,
+     "nome": "Valor Compartilhado",
+     "trilhaNome": "Valor Social e Sustentável",
+     "dataAulaAoVivo": "04/05/2027"
+    },
+    {
+     "id": 28,
+     "nome": "Valor Sustentável",
+     "trilhaNome": "Valor Social e Sustentável",
+     "dataAulaAoVivo": "18/05/2027"
+    },
+    {
+     "id": 29,
+     "nome": "Valor Ambiental",
+     "trilhaNome": "Valor Social e Sustentável",
+     "dataAulaAoVivo": "01/06/2027"
+    },
+    {
+     "id": 35,
+     "nome": "Valores Organizacionais",
+     "trilhaNome": "Valor Humano e Organizacional",
+     "dataAulaAoVivo": "24/08/2027"
+    }
+   ]
+  },
+  {
+   "nome": "Gino Terentim",
+   "temFoto": true,
+   "linkedin": "https://www.linkedin.com/in/ginoterentim/",
+   "disciplinas": [
+    {
+     "id": 1,
+     "nome": "Aula Magna",
+     "trilhaNome": "Abertura",
+     "dataAulaAoVivo": "22/04/2026"
+    },
+    {
+     "id": 5,
+     "nome": "EVA - Economic Value Added",
+     "trilhaNome": "Fundamentos Estratégicos do Valor",
+     "dataAulaAoVivo": "09/06/2026"
+    },
+    {
+     "id": 14,
+     "nome": "Valor Vitalício do Cliente (CLV)",
+     "trilhaNome": "Valor para Clientes, Usuários e Produtos",
+     "dataAulaAoVivo": "13/10/2026"
+    },
+    {
+     "id": 17,
+     "nome": "Valor em Projetos",
+     "trilhaNome": "Projetos e Governança de Valor",
+     "dataAulaAoVivo": "24/11/2026"
+    },
+    {
+     "id": 18,
+     "nome": "Escritório de Gestão de Valor (VMO)",
+     "trilhaNome": "Projetos e Governança de Valor",
+     "dataAulaAoVivo": "08/12/2026"
+    },
+    {
+     "id": 23,
+     "nome": "Valor Agregado",
+     "trilhaNome": "Projetos e Governança de Valor",
+     "dataAulaAoVivo": "09/03/2027"
+    }
+   ]
+  },
+  {
+   "nome": "Gustavo Trindade",
+   "temFoto": true,
+   "linkedin": "https://www.linkedin.com/in/gusstrindade/",
+   "disciplinas": [
+    {
+     "id": 26,
+     "nome": "Valor Público",
+     "trilhaNome": "Valor Social e Sustentável",
+     "dataAulaAoVivo": "20/04/2027"
+    }
+   ]
+  },
+  {
+   "nome": "Luciana Freitas Enei  Oliveira ",
+   "temFoto": true,
+   "linkedin": "https://www.linkedin.com/in/luciana-freitas-enei-oliveira-58062196/",
+   "disciplinas": [
+    {
+     "id": 22,
+     "nome": "Gestão Baseada em Valor",
+     "trilhaNome": "Projetos e Governança de Valor",
+     "dataAulaAoVivo": "23/02/2027"
+    },
+    {
+     "id": 25,
+     "nome": "Valor Social",
+     "trilhaNome": "Valor Social e Sustentável",
+     "dataAulaAoVivo": "06/04/2027"
+    }
+   ]
+  },
+  {
+   "nome": "Luciana Oliveira",
+   "temFoto": true,
+   "linkedin": "https://www.linkedin.com/in/luciana-freitas-enei-oliveira-58062196/",
+   "disciplinas": [
+    {
+     "id": 10,
+     "nome": "Valor para o Usuário",
+     "trilhaNome": "Valor para Clientes, Usuários e Produtos",
+     "dataAulaAoVivo": "18/08/2026"
+    },
+    {
+     "id": 11,
+     "nome": "Proposta de Valor",
+     "trilhaNome": "Valor para Clientes, Usuários e Produtos",
+     "dataAulaAoVivo": "01/09/2026"
+    },
+    {
+     "id": 19,
+     "nome": "Cadeia de Valor",
+     "trilhaNome": "Projetos e Governança de Valor",
+     "dataAulaAoVivo": "12/01/2027"
+    }
+   ]
+  },
+  {
+   "nome": "Marcos Barros",
+   "temFoto": true,
+   "linkedin": "https://www.linkedin.com/in/marcosbarros/",
+   "disciplinas": [
+    {
+     "id": 32,
+     "nome": "Perspectiva Antropológica do Valor",
+     "trilhaNome": "Valor Social e Sustentável",
+     "dataAulaAoVivo": "13/07/2027"
+    },
+    {
+     "id": 34,
+     "nome": "Valores Pessoais",
+     "trilhaNome": "Valor Humano e Organizacional",
+     "dataAulaAoVivo": "10/08/2027"
+    }
+   ]
+  },
+  {
+   "nome": "Paulo Caroli",
+   "temFoto": true,
+   "linkedin": "https://www.linkedin.com/in/paulocaroli/",
+   "disciplinas": [
+    {
+     "id": 2,
+     "nome": "Valor de Negócio",
+     "trilhaNome": "Fundamentos Estratégicos do Valor",
+     "dataAulaAoVivo": "28/04/2026"
+    }
+   ]
+  },
+  {
+   "nome": "Rogério Saab",
+   "temFoto": true,
+   "linkedin": "https://www.linkedin.com/in/rogeriosaab/",
+   "disciplinas": [
+    {
+     "id": 3,
+     "nome": "Valor do Acionista",
+     "trilhaNome": "Fundamentos Estratégicos do Valor",
+     "dataAulaAoVivo": "12/05/2026"
+    },
+    {
+     "id": 6,
+     "nome": "Valor de Mercado",
+     "trilhaNome": "Fundamentos Estratégicos do Valor",
+     "dataAulaAoVivo": "23/06/2026"
+    },
+    {
+     "id": 16,
+     "nome": "Valor Percebido",
+     "trilhaNome": "Valor para Clientes, Usuários e Produtos",
+     "dataAulaAoVivo": "10/11/2026"
+    },
+    {
+     "id": 21,
+     "nome": "Valor na Inovação",
+     "trilhaNome": "Projetos e Governança de Valor",
+     "dataAulaAoVivo": "10/02/2027"
+    }
+   ]
+  },
+  {
+   "nome": "Sabrina Baes",
+   "temFoto": true,
+   "linkedin": "https://www.linkedin.com/in/sabrinalbaes/",
+   "disciplinas": [
+    {
+     "id": 36,
+     "nome": "Valor Humano",
+     "trilhaNome": "Valor Humano e Organizacional",
+     "dataAulaAoVivo": "08/09/2027"
+    }
+   ]
+  },
+  {
+   "nome": "Sarah Venturim",
+   "temFoto": true,
+   "linkedin": "https://www.linkedin.com/in/sarahventurimlasso/",
+   "disciplinas": [
+    {
+     "id": 13,
+     "nome": "Valor da Marca",
+     "trilhaNome": "Valor para Clientes, Usuários e Produtos",
+     "dataAulaAoVivo": "29/09/2026"
+    },
+    {
+     "id": 15,
+     "nome": "Co-criação de Valor",
+     "trilhaNome": "Valor para Clientes, Usuários e Produtos",
+     "dataAulaAoVivo": "27/10/2026"
+    },
+    {
+     "id": 30,
+     "nome": "Valores Éticos e Morais",
+     "trilhaNome": "Valor Social e Sustentável",
+     "dataAulaAoVivo": "15/06/2027"
+    },
+    {
+     "id": 31,
+     "nome": "Valores Culturais",
+     "trilhaNome": "Valor Social e Sustentável",
+     "dataAulaAoVivo": "29/06/2027"
+    }
+   ]
+  },
+  {
+   "nome": "Thiago Gomes do Nascimento",
+   "temFoto": true,
+   "linkedin": "https://www.linkedin.com/in/thiago-gomes-do-nascimento/",
+   "disciplinas": [
+    {
+     "id": 7,
+     "nome": "Valor do Tempo",
+     "trilhaNome": "Fundamentos Estratégicos do Valor",
+     "dataAulaAoVivo": "07/07/2026"
+    }
+   ]
+  },
+  {
+   "nome": "Thiago Lima",
+   "temFoto": true,
+   "linkedin": "https://www.linkedin.com/in/thiago-lima-8b69012a/",
+   "disciplinas": [
+    {
+     "id": 20,
+     "nome": "Fluxo de Valor",
+     "trilhaNome": "Projetos e Governança de Valor",
+     "dataAulaAoVivo": "26/01/2027"
+    }
+   ]
+  },
+  {
+   "nome": "Thiago Nascimento",
+   "temFoto": true,
+   "linkedin": null,
+   "disciplinas": [
+    {
+     "id": 38,
+     "nome": "Proposta de Valor ao Empregado (EVP)",
+     "trilhaNome": "Valor Humano e Organizacional",
+     "dataAulaAoVivo": "05/10/2027"
+    }
+   ]
+  },
+  {
+   "nome": "Thiago Schinzel",
+   "temFoto": true,
+   "linkedin": "https://www.linkedin.com/in/thiago-schinzel-pmp-86a4531a7/",
+   "disciplinas": [
+    {
+     "id": 24,
+     "nome": "Engenharia de Valor",
+     "trilhaNome": "Projetos e Governança de Valor",
+     "dataAulaAoVivo": "23/03/2027"
+    }
+   ]
+  },
+  {
+   "nome": "Tiago Agustinho",
+   "temFoto": true,
+   "linkedin": "https://www.linkedin.com/in/tiago-agustinho-borges-15683098/",
+   "disciplinas": [
+    {
+     "id": 37,
+     "nome": "Capital Intelectual",
+     "trilhaNome": "Valor Humano e Organizacional",
+     "dataAulaAoVivo": "21/09/2027"
+    }
+   ]
+  },
+  {
+   "nome": "Wankes Leandro",
+   "temFoto": true,
+   "linkedin": null,
+   "disciplinas": [
+    {
+     "id": 8,
+     "nome": "Valor para o Cliente",
+     "trilhaNome": "Valor para Clientes, Usuários e Produtos",
+     "dataAulaAoVivo": "21/07/2026"
+    },
+    {
+     "id": 9,
+     "nome": "Centralidade no Cliente",
+     "trilhaNome": "Valor para Clientes, Usuários e Produtos",
+     "dataAulaAoVivo": "04/08/2026"
+    }
+   ]
+  }
+ ]
+}
