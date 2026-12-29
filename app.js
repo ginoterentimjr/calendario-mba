@@ -89,7 +89,8 @@ const baixarIcs = (l, nome) => { const a = document.createElement('a'); a.href =
 $('#agenda-toda').addEventListener('click', () => baixarIcs(disciplinas, 'mba-calendario-' + cal.id));
 
 /* ---------- docentes ---------- */
-const gente = new Map(); for (const d of disciplinas) if (d.docente && d.docente !== 'A informar') { const k = d.foto || d.docente; if (!gente.has(k)) gente.set(k, {nome: d.docente, foto: d, l: []}); gente.get(k).l.push(d); }
+const nomes = d => (d.docente || '').split(/,\s*com participação de\s+|\s+e\s+/).map(x => x.trim()).filter(x => x && x !== 'A informar');
+const gente = new Map(); for (const d of disciplinas) for (const n of nomes(d)) { if (!gente.has(n)) gente.set(n, {nome: n, foto: disciplinas.find(x => x.foto && (x.docente || '').trim() === n) || {docente: n}, l: []}); gente.get(n).l.push(d); }
 $('#docentes').innerHTML = [...gente.values()].map(g => `<article>${foto(g.foto)}<div><h3>${e(g.nome)}</h3>${g.l.map(d => `<button data-abrir="${d.id}">${e(d.nome)}</button>`).join('')}</div></article>`).join('');
 $$('[data-passo]').forEach(b => b.addEventListener('click', () => $('#docentes').scrollBy({left: b.dataset.passo * 636, behavior: 'smooth'})));
 

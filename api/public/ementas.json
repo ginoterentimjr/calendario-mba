@@ -274,7 +274,7 @@
    "disciplinaNome": "Valor do Tempo",
    "trilhaId": 1,
    "trilhaNome": "Fundamentos Estratégicos do Valor",
-   "docente": "Thiago Gomes do Nascimento",
+   "docente": "Thiago Nascimento",
    "status": "aprovada",
    "nomeArquivo": "07-valor-do-tempo.docx",
    "tipoArquivo": null,
@@ -284,7 +284,7 @@
    "conteudoEstruturado": {
     "disciplina": "Valor do Tempo",
     "trilha": "Fundamentos Estratégicos do Valor",
-    "docente": "Thiago Gomes do Nascimento",
+    "docente": "Thiago Nascimento",
     "resumo": "Esta disciplina capacita os alunos a aplicar o valor temporal do dinheiro em decisões financeiras e estratégicas. Abrange conceitos como Valor Presente, Valor Futuro, VPL, DCF e timing estratégico para otimizar a alocação de capital e defender decisões de investimento.",
     "objetivoGeral": "Capacitar os alunos a aplicar o valor temporal do dinheiro nas decisões financeiras e estratégicas, otimizando a alocação de capital para criação de valor.",
     "objetivosEspecificos": [
@@ -834,7 +834,7 @@
    "disciplinaNome": "Valor em Projetos",
    "trilhaId": 3,
    "trilhaNome": "Projetos e Governança de Valor",
-   "docente": "Gino Terentim",
+   "docente": "Victor Rascop e Gino Terentim",
    "status": "aprovada",
    "nomeArquivo": "17-valor-em-projetos.docx",
    "tipoArquivo": null,
@@ -844,7 +844,7 @@
    "conteudoEstruturado": {
     "disciplina": "Valor em Projetos",
     "trilha": "Projetos e Governança de Valor",
-    "docente": "Gino Terentim",
+    "docente": "Victor Rascop e Gino Terentim",
     "resumo": "A disciplina aborda a criação, estimativa, mensuração e realização de valor em projetos. Conecta estratégia, business case, ROI e metodologias preditivas, híbridas e ágeis para fundamentar decisões de investimento.",
     "objetivoGeral": "Fundamentar decisões de investimento e continuidade de projetos por meio de business cases, estimativas de valor e indicadores de retorno, conectando as entregas aos benefícios esperados e realizados para a organização e suas partes interessadas.",
     "objetivosEspecificos": [
@@ -1104,7 +1104,7 @@
    "disciplinaNome": "Gestão Baseada em Valor",
    "trilhaId": 3,
    "trilhaNome": "Projetos e Governança de Valor",
-   "docente": "Luciana Freitas Enei  Oliveira ",
+   "docente": "Luciana Oliveira, com participação de Gino Terentim",
    "status": "aprovada",
    "nomeArquivo": "22-gestao-baseada-em-valor.docx",
    "tipoArquivo": null,
@@ -1114,7 +1114,7 @@
    "conteudoEstruturado": {
     "disciplina": "Gestão Baseada em Valor",
     "trilha": "Projetos e Governança de Valor",
-    "docente": "Luciana Freitas Enei  Oliveira ",
+    "docente": "Luciana Oliveira, com participação de Gino Terentim",
     "resumo": "A disciplina aborda a Gestão Baseada em Valor como ferramenta central para formulação estratégica e governança corporativa. Explora métricas de valor econômico, alocação de capital, sistemas de incentivos e a integração entre finanças, estratégia e sustentabilidade no longo prazo.",
     "objetivoGeral": "Analisar criticamente a Gestão Baseada em Valor como modelo integrador de estratégia, finanças e governança, compreendendo seus fundamentos conceituais, instrumentos analíticos e implicações para a criação de valor econômico sustentável.",
     "objetivosEspecificos": [
@@ -1249,7 +1249,7 @@
    "disciplinaNome": "Valor Social",
    "trilhaId": 4,
    "trilhaNome": "Valor Social e Sustentável",
-   "docente": "Luciana Freitas Enei  Oliveira ",
+   "docente": "Felipe Bismarchi e Luciana Oliveira",
    "status": "aprovada",
    "nomeArquivo": "25-valor-social.docx",
    "tipoArquivo": null,
@@ -1259,7 +1259,7 @@
    "conteudoEstruturado": {
     "disciplina": "Valor Social",
     "trilha": "Valor Social e Sustentável",
-    "docente": "Luciana Freitas Enei  Oliveira ",
+    "docente": "Felipe Bismarchi e Luciana Oliveira",
     "resumo": "A disciplina aborda o valor social como dimensão estratégica da criação de valor organizacional, diferenciando-o da filantropia e discutindo negócios de impacto, inovação social, diversidade, direitos humanos e mensuração de impacto. Utiliza uma metodologia ativa com conteúdos assíncronos e encontros síncronos, avaliando os alunos por meio de quizzes, missões e trabalhos aplicados.",
     "objetivoGeral": "Analisar criticamente o valor social como dimensão estratégica da criação de valor, distinguindo práticas que respeitam um piso social não compensável daquelas que tratam o impacto social como ativo substituível.",
     "objetivosEspecificos": [
@@ -1360,7 +1360,7 @@
    "disciplinaNome": "Valor Compartilhado",
    "trilhaId": 4,
    "trilhaNome": "Valor Social e Sustentável",
-   "docente": "Felipe Bismarchi",
+   "docente": "Felipe Bismarchi e Luciana Oliveira",
    "status": "aprovada",
    "nomeArquivo": "27-valor-compartilhado.docx",
    "tipoArquivo": null,
@@ -1370,7 +1370,7 @@
    "conteudoEstruturado": {
     "disciplina": "Valor Compartilhado",
     "trilha": "Valor Social e Sustentável",
-    "docente": "Felipe Bismarchi",
+    "docente": "Felipe Bismarchi e Luciana Oliveira",
     "resumo": "A disciplina aborda a proposta de valor compartilhado e suas críticas sob os paradigmas da sustentabilidade. Discute a gestão de stakeholders, a distribuição do valor e a formulação de estratégias corporativas voltadas para a responsabilidade e participação.",
     "objetivoGeral": "Analisar criticamente a criação e a distribuição de valor entre a organização e seus stakeholders, desenhando mecanismos de participação e de distribuição compatíveis com a sustentabilidade forte.",
     "objetivosEspecificos": [

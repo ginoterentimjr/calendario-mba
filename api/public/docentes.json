@@ -1,7 +1,7 @@
 {
  "sucesso": true,
- "total": 18,
- "totalConfirmados": 18,
+ "total": 19,
+ "totalConfirmados": 19,
  "totalPendentes": 0,
  "dados": [
   {
@@ -39,14 +39,8 @@
   {
    "nome": "Felipe Bismarchi",
    "temFoto": true,
-   "linkedin": null,
+   "linkedin": "https://www.linkedin.com/in/fbismarchi/",
    "disciplinas": [
-    {
-     "id": 27,
-     "nome": "Valor Compartilhado",
-     "trilhaNome": "Valor Social e Sustentável",
-     "dataAulaAoVivo": "04/05/2027"
-    },
     {
      "id": 28,
      "nome": "Valor Sustentável",
@@ -64,6 +58,25 @@
      "nome": "Valores Organizacionais",
      "trilhaNome": "Valor Humano e Organizacional",
      "dataAulaAoVivo": "24/08/2027"
+    }
+   ]
+  },
+  {
+   "nome": "Felipe Bismarchi e Luciana Oliveira",
+   "temFoto": true,
+   "linkedin": "https://www.linkedin.com/in/fbismarchi/",
+   "disciplinas": [
+    {
+     "id": 25,
+     "nome": "Valor Social",
+     "trilhaNome": "Valor Social e Sustentável",
+     "dataAulaAoVivo": "06/04/2027"
+    },
+    {
+     "id": 27,
+     "nome": "Valor Compartilhado",
+     "trilhaNome": "Valor Social e Sustentável",
+     "dataAulaAoVivo": "04/05/2027"
     }
    ]
   },
@@ -89,12 +102,6 @@
      "nome": "Valor Vitalício do Cliente (CLV)",
      "trilhaNome": "Valor para Clientes, Usuários e Produtos",
      "dataAulaAoVivo": "13/10/2026"
-    },
-    {
-     "id": 17,
-     "nome": "Valor em Projetos",
-     "trilhaNome": "Projetos e Governança de Valor",
-     "dataAulaAoVivo": "24/11/2026"
     },
     {
      "id": 18,
@@ -124,25 +131,6 @@
    ]
   },
   {
-   "nome": "Luciana Freitas Enei  Oliveira ",
-   "temFoto": true,
-   "linkedin": "https://www.linkedin.com/in/luciana-freitas-enei-oliveira-58062196/",
-   "disciplinas": [
-    {
-     "id": 22,
-     "nome": "Gestão Baseada em Valor",
-     "trilhaNome": "Projetos e Governança de Valor",
-     "dataAulaAoVivo": "23/02/2027"
-    },
-    {
-     "id": 25,
-     "nome": "Valor Social",
-     "trilhaNome": "Valor Social e Sustentável",
-     "dataAulaAoVivo": "06/04/2027"
-    }
-   ]
-  },
-  {
    "nome": "Luciana Oliveira",
    "temFoto": true,
    "linkedin": "https://www.linkedin.com/in/luciana-freitas-enei-oliveira-58062196/",
@@ -164,6 +152,19 @@
      "nome": "Cadeia de Valor",
      "trilhaNome": "Projetos e Governança de Valor",
      "dataAulaAoVivo": "12/01/2027"
+    }
+   ]
+  },
+  {
+   "nome": "Luciana Oliveira, com participação de Gino Terentim",
+   "temFoto": true,
+   "linkedin": "https://www.linkedin.com/in/luciana-freitas-enei-oliveira-58062196/",
+   "disciplinas": [
+    {
+     "id": 22,
+     "nome": "Gestão Baseada em Valor",
+     "trilhaNome": "Projetos e Governança de Valor",
+     "dataAulaAoVivo": "23/02/2027"
     }
    ]
   },
@@ -275,19 +276,6 @@
    ]
   },
   {
-   "nome": "Thiago Gomes do Nascimento",
-   "temFoto": true,
-   "linkedin": "https://www.linkedin.com/in/thiago-gomes-do-nascimento/",
-   "disciplinas": [
-    {
-     "id": 7,
-     "nome": "Valor do Tempo",
-     "trilhaNome": "Fundamentos Estratégicos do Valor",
-     "dataAulaAoVivo": "07/07/2026"
-    }
-   ]
-  },
-  {
    "nome": "Thiago Lima",
    "temFoto": true,
    "linkedin": "https://www.linkedin.com/in/thiago-lima-8b69012a/",
@@ -303,8 +291,14 @@
   {
    "nome": "Thiago Nascimento",
    "temFoto": true,
-   "linkedin": null,
+   "linkedin": "https://www.linkedin.com/in/thiago-gomes-do-nascimento/",
    "disciplinas": [
+    {
+     "id": 7,
+     "nome": "Valor do Tempo",
+     "trilhaNome": "Fundamentos Estratégicos do Valor",
+     "dataAulaAoVivo": "07/07/2026"
+    },
     {
      "id": 38,
      "nome": "Proposta de Valor ao Empregado (EVP)",
@@ -336,6 +330,19 @@
      "nome": "Capital Intelectual",
      "trilhaNome": "Valor Humano e Organizacional",
      "dataAulaAoVivo": "21/09/2027"
+    }
+   ]
+  },
+  {
+   "nome": "Victor Rascop e Gino Terentim",
+   "temFoto": true,
+   "linkedin": "https://www.linkedin.com/in/ginoterentim/",
+   "disciplinas": [
+    {
+     "id": 17,
+     "nome": "Valor em Projetos",
+     "trilhaNome": "Projetos e Governança de Valor",
+     "dataAulaAoVivo": "24/11/2026"
     }
    ]
   },
