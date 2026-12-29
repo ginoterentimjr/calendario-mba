@@ -1,6 +1,6 @@
 {
  "sucesso": true,
- "total": 35,
+ "total": 38,
  "dados": [
   {
    "disciplinaId": 1,
@@ -1402,6 +1402,104 @@
    "temArquivo": true
   },
   {
+   "disciplinaId": 28,
+   "disciplinaNome": "Valor Sustentável",
+   "trilhaId": 4,
+   "trilhaNome": "Valor Social e Sustentável",
+   "docente": "Felipe Bismarchi",
+   "status": "aprovada",
+   "nomeArquivo": "28-valor-sustentavel.docx",
+   "tipoArquivo": null,
+   "uploadPor": null,
+   "uploadData": null,
+   "observacao": null,
+   "conteudoEstruturado": {
+    "disciplina": "Valor Sustentável",
+    "trilha": "Valor Social e Sustentável",
+    "docente": "Felipe Bismarchi",
+    "resumo": "A disciplina apresenta os paradigmas da sustentabilidade e o que \"sustentável\" significa em cada um, diferenciando sustentabilidade fraca e forte. Oferece instrumentos para reconhecer a concepção de sustentabilidade presente em decisões organizacionais, distinguir ODS e ESG e ler criticamente narrativas e métricas. Treina a classificação de decisões e o desenho de intervenções que deslocam práticas em direção à sustentabilidade forte.",
+    "objetivoGeral": "Capacitar o participante a identificar a concepção de sustentabilidade presente em decisões organizacionais e a propor intervenções que as desloquem em direção à sustentabilidade forte.",
+    "objetivosEspecificos": [
+     "Diferenciar os paradigmas da sustentabilidade quanto ao significado de \"sustentável\", à substituição entre capitais e ao papel dos limites ecológicos.",
+     "Posicionar decisões organizacionais no gradiente de sustentabilidade fraca a forte, justificando pelos sinais que as caracterizam.",
+     "Distinguir ODS e ESG quanto à origem, à direção da materialidade e ao uso gerencial.",
+     "Identificar termos e narrativas que sinalizam cada concepção de sustentabilidade, incluindo práticas de greenwashing.",
+     "Diferenciar métricas relativas e absolutas, monetárias e físicas, quanto ao que revelam e ao que ocultam.",
+     "Propor intervenções pontuais, incrementais e transformadoras em práticas organizacionais, explicitando seus efeitos não pretendidos."
+    ],
+    "conteudoProgramatico": [
+     "Paradigmas da Sustentabilidade e o Significado de \"Sustentável\"",
+     "Sustentabilidade Fraca e Forte: Substituição, Escala e Limites",
+     "ODS e ESG: Origens, Direções e Usos Gerenciais",
+     "Sinais, Narrativas e Princípios de Mensuração",
+     "Intervenção nas Práticas Organizacionais: do Pontual ao Transformador"
+    ],
+    "metodologia": "Percurso ativo em quatro movimentos: conexão, conceitos, prática e conclusão. Conteúdo assíncrono em vídeo e áudio, leituras e estudos de caso. Prática por quizzes, missões e trabalho em grupo com análise de casos e dilemas aplicados a decisões organizacionais. Encontro síncrono dialogado e gravado.\nA disciplina parte das concepções que os participantes já trazem para examinar suas condições de validade. O uso de inteligência artificial é recomendado, de forma crítica e declarada, como apoio às atividades.",
+    "avaliacao": "Quizzes e missões de julgamento de cenários, trabalho em grupo sobre caso e entrega individual aplicada a uma organização ficcional inspirada na experiência do participante, com classificação de decisões e proposta de intervenção.",
+    "bibliografia": [
+     "ROMEIRO, Ademar Ribeiro. Desenvolvimento sustentável: uma perspectiva econômico-ecológica. Estudos Avançados, v. 26, n. 74, p. 65-92, 2012. Disponível em: https://www.scielo.br/j/ea/a/F9XDcdCSWRS9Xr7SpknNJPv/.",
+     "MEADOWS, Donella. Leverage points: places to intervene in a system. Hartland: The Sustainability Institute, 1999. Disponível em: https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/.",
+     "UNITED NATIONS GLOBAL COMPACT. Who cares wins: connecting financial markets to a changing world. New York: United Nations, 2004. Disponível em: https://www.unepfi.org/industries/investment/global-compact-leaders-summit/.",
+     "DALY, Herman E. Toward some operational principles of sustainable development. Ecological Economics, v. 2, n. 1, p. 1-6, 1990.",
+     "ELKINGTON, John. 25 years ago I coined the phrase \"triple bottom line\": here's why it's time to rethink it. Harvard Business Review, 25 jun. 2018.",
+     "GIDDINGS, Bob; HOPWOOD, Bill; O'BRIEN, Geoff. Environment, economy and society: fitting them together into sustainable development. Sustainable Development, v. 10, n. 4, p. 187-196, 2002.",
+     "NEUMAYER, Eric. Weak versus strong sustainability: exploring the limits of two opposing paradigms. 4. ed. Cheltenham: Edward Elgar, 2013.",
+     "VEIGA, José Eli da. Para entender o desenvolvimento sustentável. São Paulo: Editora 34, 2015."
+    ],
+    "cargaHoraria": "10 horas"
+   },
+   "temArquivo": true
+  },
+  {
+   "disciplinaId": 29,
+   "disciplinaNome": "Valor Ambiental",
+   "trilhaId": 4,
+   "trilhaNome": "Valor Social e Sustentável",
+   "docente": "Felipe Bismarchi",
+   "status": "aprovada",
+   "nomeArquivo": "29-valor-ambiental.docx",
+   "tipoArquivo": null,
+   "uploadPor": null,
+   "uploadData": null,
+   "observacao": null,
+   "conteudoEstruturado": {
+    "disciplina": "Valor Ambiental",
+    "trilha": "Valor Social e Sustentável",
+    "docente": "Felipe Bismarchi",
+    "resumo": "A disciplina trata a economia como subsistema da biosfera e examina os modelos linear, circular e regenerativo à luz da escala e dos limites planetários. Discute o efeito rebote, a gestão de clima e natureza e a diferença entre metas relativas e absolutas. Prepara o participante para avaliar e redesenhar fluxos de matéria e energia da organização em direção à sustentabilidade forte.",
+    "objetivoGeral": "Avaliar criticamente modelos de negócio e práticas ambientais quanto à compatibilidade com os limites biofísicos, propondo redesenhos alinhados à sustentabilidade forte.",
+    "objetivosEspecificos": [
+     "Explicar a relação entre escala da atividade econômica, fluxos de matéria e energia e limites planetários.",
+     "Classificar práticas e modelos de negócio como lineares, circulares ou regenerativos e posicioná-los no gradiente de sustentabilidade fraca a forte.",
+     "Identificar riscos de efeito rebote e de crescimento de volume em estratégias de eficiência e circularidade.",
+     "Reformular metas ambientais de intensidade como metas absolutas, referidas a limites ou orçamentos.",
+     "Mapear dependências e impactos da organização sobre a natureza.",
+     "Propor intervenções circulares ou regenerativas em fluxos organizacionais, explicitando seus efeitos não pretendidos."
+    ],
+    "conteudoProgramatico": [
+     "A Economia na Biosfera: Escala, Fluxos e Limites Planetários",
+     "Modelo Linear e Modelo Circular: Estratégias e Limites",
+     "Modelo Regenerativo: da Redução de Danos à Restauração",
+     "Clima e Natureza na Gestão: Escopos, Metas e Dependências"
+    ],
+    "metodologia": "Percurso ativo em quatro movimentos: conexão, conceitos, prática e conclusão. Conteúdo assíncrono em vídeo e áudio, leituras e estudos de caso. Prática por quizzes, missões e trabalho em grupo com análise de casos e dilemas aplicados a fluxos de matéria e energia e a metas ambientais. Encontro síncrono dialogado e gravado.\nA disciplina parte das concepções que os participantes já trazem para examinar suas condições de validade. O uso de inteligência artificial é recomendado, de forma crítica e declarada, como apoio às atividades.",
+    "avaliacao": "Quizzes e missões de julgamento de cenários, trabalho em grupo sobre caso e entrega individual aplicada a uma organização ficcional inspirada na experiência do participante, com reformulação de metas ambientais e proposta de intervenção.",
+    "bibliografia": [
+     "PARREIRA, Leandro Schneider Alves; GUIMARÃES, Alexandre Queiroz. Economia circular como alternativa sustentável: uma revisão narrativa do conceito, da sua trajetória e das suas críticas e barreiras. Revista de Desenvolvimento Econômico, n. 54, p. 111-135, 2023. Disponível em: https://revistas.unifacs.br/index.php/rde/article/view/8692.",
+     "CECHIN, Andrei Domingues; VEIGA, José Eli da. A economia ecológica e evolucionária de Georgescu-Roegen. Revista de Economia Política, v. 30, n. 3, p. 438-454, 2010. Disponível em: https://www.scielo.br/j/rep/a/9kg74rTdHZSLbBrdgRtX53Q/.",
+     "RICHARDSON, Katherine et al. Earth beyond six of nine planetary boundaries. Science Advances, v. 9, n. 37, 2023. Disponível em: https://pmc.ncbi.nlm.nih.gov/articles/PMC10499318/.",
+     "PLANETARY BOUNDARIES SCIENCE. Planetary Health Check 2026. Potsdam: Potsdam Institute for Climate Impact Research, 2026. Disponível em: https://www.planetaryhealthcheck.org.",
+     "CECHIN, Andrei. A natureza como limite da economia: a contribuição de Nicholas Georgescu-Roegen. São Paulo: Senac; Edusp, 2010.",
+     "HAHN, Tobias; TAMPE, Maja. Strategies for regenerative business. Strategic Organization, v. 19, n. 3, p. 456-477, 2021.",
+     "KIRCHHERR, Julian; REIKE, Denise; HEKKERT, Marko. Conceptualizing the circular economy: an analysis of 114 definitions. Resources, Conservation and Recycling, v. 127, p. 221-232, 2017.",
+     "KORHONEN, Jouni; HONKASALO, Antero; SEPPÄLÄ, Jyri. Circular economy: the concept and its limitations. Ecological Economics, v. 143, p. 37-46, 2018.",
+     "RAWORTH, Kate. Economia donut: uma alternativa ao crescimento a qualquer custo. Rio de Janeiro: Zahar, 2019."
+    ],
+    "cargaHoraria": "10 horas"
+   },
+   "temArquivo": true
+  },
+  {
    "disciplinaId": 30,
    "disciplinaNome": "Valores Éticos e Morais",
    "trilhaId": 4,
@@ -1650,6 +1748,56 @@
      "COVEY, S. R. Os 7 Hábitos das Pessoas Altamente Eficazes. Rio de Janeiro: BestSeller, 2019. (Ênfase na primazia dos princípios e valores na gestão pessoal e profissional).",
      "KOUZES, J. M.; POSNER, B. Z. O Desafio da Liderança. Rio de Janeiro: Campus, 2018. (Aborda a credibilidade e a importância da clareza de valores para a liderança autêntica).",
      "BARRETT, R. Building a Values-Driven Organization: A Whole-System Approach to Cultural Transformation. Routledge, 2017. (Foco na transição de valores pessoais para valores culturais e organizacionais)."
+    ],
+    "cargaHoraria": "10 horas"
+   },
+   "temArquivo": true
+  },
+  {
+   "disciplinaId": 35,
+   "disciplinaNome": "Valores Organizacionais",
+   "trilhaId": 5,
+   "trilhaNome": "Valor Humano e Organizacional",
+   "docente": "Felipe Bismarchi",
+   "status": "aprovada",
+   "nomeArquivo": "35-valores-organizacionais.docx",
+   "tipoArquivo": null,
+   "uploadPor": null,
+   "uploadData": null,
+   "observacao": null,
+   "conteudoEstruturado": {
+    "disciplina": "Valores Organizacionais",
+    "trilha": "Valor Humano e Organizacional",
+    "docente": "Felipe Bismarchi",
+    "resumo": "A disciplina examina a distância entre os valores que as organizações declaram e os valores que de fato operam: aquilo que medem, incentivam, relatam e priorizam nas decisões. Usa o pensamento integrado e o Relato Integrado como instrumentos para tornar essa distância visível, à luz dos múltiplos capitais, das normas de divulgação e da materialidade. Propõe o redesenho de métricas, incentivos e rotinas de decisão para que limites ecológicos e pisos sociais deixem de ser declaração e passem a ser critério de gestão.",
+    "objetivoGeral": "Analisar a coerência entre valores declarados e valores operados nas organizações, redesenhando métricas, incentivos e rotinas de decisão para incorporar limites ecológicos e pisos sociais.",
+    "objetivosEspecificos": [
+     "Comparar valores declarados (missão, propósito, código de conduta) com valores operados (métricas, metas, incentivos, alocação de recursos).",
+     "Explicar o processo de criação, preservação e erosão de valor do Relato Integrado e o papel dos múltiplos capitais na decisão.",
+     "Distinguir materialidade financeira, de impacto e dupla, situando as normas ISSB e o regime brasileiro de divulgação.",
+     "Avaliar indicadores e sistemas de incentivo quanto à referência a limiares e à substituição entre capitais, incluindo métricas monetárias como o EVA.",
+     "Construir um painel multicapital com indicadores físicos, limiares e cláusula de não substituição, traduzido em OKRs ou Balanced Scorecard.",
+     "Propor mudanças em rotinas de decisão e de revisão estratégica que tornem os valores declarados verificáveis."
+    ],
+    "conteudoProgramatico": [
+     "Valores Declarados e Valores Operados: o que a Organização Mede Revela o que Ela Valoriza",
+     "Pensamento Integrado e Relato Integrado: Capitais e Criação de Valor",
+     "Divulgação e Materialidade: ISSB, CBPS e o Regime Brasileiro",
+     "Métricas, Incentivos e Limiares: do Painel à Decisão",
+     "Gestão da Transição: Valores em Revisão Contínua"
+    ],
+    "metodologia": "Percurso ativo em quatro movimentos: conexão, conceitos, prática e conclusão. Conteúdo assíncrono em vídeo e áudio, leituras e estudos de caso. Prática por quizzes, missões e trabalho em grupo com análise de casos e dilemas aplicados a métricas, incentivos e rotinas de decisão. Encontro síncrono dialogado e gravado.\nA disciplina parte das concepções que os participantes já trazem para examinar suas condições de validade. O uso de inteligência artificial é recomendado, de forma crítica e declarada, como apoio às atividades.",
+    "avaliacao": "Quizzes e missões de julgamento de cenários, trabalho em grupo sobre caso e entrega individual aplicada a uma organização ficcional inspirada na experiência do participante, com confronto entre valores declarados e operados e proposta de painel de gestão.",
+    "bibliografia": [
+     "COMITÊ DE PRONUNCIAMENTOS CONTÁBEIS. Orientação Técnica OCPC 09: Relato Integrado. 2020. Disponível em: https://conteudo.cvm.gov.br/cvm_institucional/export/sites/cvm/menu/regulados/normascontabeis/cpc/OCPC_09.pdf.",
+     "MARÇAL, Amanda dos Santos Veiga; NEUMANN, Marguit; RAIMUNDINI, Simone Letícia. Relato integrado e a geração de valor: a semântica do conceito fundamental do relato integrado. Organizações & Sociedade, v. 29, n. 102, p. 449-480, 2022. Disponível em: https://www.scielo.br/j/osoc/a/MxGkLSjPy7HFHkqDXB33Xsq/?lang=pt.",
+     "COMISSÃO DE VALORES MOBILIÁRIOS. Resolução CVM nº 217, de 29 de outubro de 2024. Aprova o Pronunciamento Técnico CBPS 01 – Requisitos Gerais para Divulgação de Informações Financeiras Relacionadas à Sustentabilidade. Disponível em: https://conteudo.cvm.gov.br/export/sites/cvm/legislacao/resolucoes/anexos/200/resol217.pdf.",
+     "COMISSÃO DE VALORES MOBILIÁRIOS. Resolução CVM nº 244, de 29 de maio de 2026. Altera a Resolução CVM nº 193. Disponível em: https://conteudo.cvm.gov.br/legislacao/resolucoes/anexos/200/resol244.htm.",
+     "ARGYRIS, Chris; SCHÖN, Donald A. Theory in practice: increasing professional effectiveness. San Francisco: Jossey-Bass, 1974.",
+     "IFRS FOUNDATION. International Integrated Reporting Framework. London: IFRS Foundation, 2021.",
+     "LOORBACH, Derk. Transition management for sustainable development: a prescriptive, complexity-based governance framework. Governance, v. 23, n. 1, p. 161-183, 2010.",
+     "McELROY, Mark W.; VAN ENGELEN, Jo M. L. Corporate sustainability management: the art and science of managing non-financial performance. London: Earthscan, 2012.",
+     "SCHEIN, Edgar H.; SCHEIN, Peter A. Organizational culture and leadership. 5. ed. Hoboken: Wiley, 2017."
     ],
     "cargaHoraria": "10 horas"
    },
