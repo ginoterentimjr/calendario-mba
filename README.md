@@ -1,0 +1,12 @@
+# Calendário do MBA em Gestão Estratégica de Valor
+
+Site público (`index.html`) e painel administrativo (`admin/`).
+
+- `turmas/indice.json`: turmas, qual abre primeiro e quais estão visíveis.
+- `turmas/<turma>/calendario.json`: trilhas, disciplinas, datas, docentes e ementas da turma.
+- `turmas/<turma>/ementas/`: arquivos enviados pelo painel. Os da Turma 1 importados estão em `ementas/`.
+- `nucleo.js`: regra de datas, agenda e página da ementa, usada pelo site e pelo painel.
+- `admin/leitor.js`: lê PDF, DOCX e PPTX e distribui o texto nos campos, sem acrescentar conteúdo.
+- `fundos-zoom/`: fundos e respectivo índice.
+
+As datas da Turma 1 estão protegidas (`info.datasProtegidas`). Não alterar sem autorização do Gino.
