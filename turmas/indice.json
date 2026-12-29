@@ -1,0 +1,10 @@
+{
+ "padrao": "turma-1",
+ "turmas": [
+  {
+   "id": "turma-1",
+   "nome": "Turma 1",
+   "publicada": true
+  }
+ ]
+}

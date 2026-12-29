@@ -1,19 +1,23 @@
-{
-const {trilhas, info, jornada, disciplinas, fundos} = window.DADOS;
+(async () => {
+const ler = async u => { const r = await fetch(u, {cache: 'no-cache'}); if (!r.ok) throw Error(u); return r.json(); };
+let indice, cal, fundos;
+try {
+  indice = await ler('turmas/indice.json');
+  const pub = indice.turmas.filter(t => t.publicada), pedida = new URLSearchParams(location.search).get('turma');
+  const t = indice.turmas.find(t => t.id === pedida) || pub.find(t => t.id === indice.padrao) || pub[0];
+  [cal, fundos] = await Promise.all([ler(`turmas/${t.id}/calendario.json`), ler('fundos-zoom/indice.json')]);
+  if (pub.length > 1 || !t.publicada) document.querySelector('#turmas').innerHTML = [...pub, ...(t.publicada ? [] : [t])].map(x => `<a href="?turma=${encodeURIComponent(x.id)}" ${x.id === t.id ? 'aria-current="page"' : ''}>${MBA.e(x.nome)}${x.publicada ? '' : ' (rascunho)'}</a>`).join('');
+} catch (x) { document.querySelector('#falha').hidden = false; document.querySelectorAll('[data-vista]').forEach(v => v.hidden = true); return; }
+const {trilhas, info, jornada, disciplinas} = cal, {e, MES, data, semAcento, ementaHTML, temEmenta} = MBA;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const data = s => { const [d, m, a] = s.split('/').map(Number); return new Date(a, m - 1, d); };
-const MES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-const curto = s => { const d = data(s); return {dia: String(d.getDate()).padStart(2, '0'), mes: MES[d.getMonth()].slice(0, 3), ano: d.getFullYear()}; };
-const semAcento = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const curto = s => { const d = data(s); if (!d) return {dia: '··', mes: 'a definir', ano: ''}; return {dia: String(d.getDate()).padStart(2, '0'), mes: MES[d.getMonth()].slice(0, 3), ano: d.getFullYear()}; };
 const agora = new Date(), hoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
 const porId = id => disciplinas.find(d => d.id === id);
 const nomeTrilha = d => d.trilha ? trilhas.find(t => t.id === d.trilha).nome : 'Abertura';
 const cor = d => `--cor:var(--t${d.trilha})`;
-const terminou = d => { const x = data(d.aoVivo); x.setHours(22); return x < agora; };
-const proxima = disciplinas.filter(d => !terminou(d)).sort((a, b) => data(a.aoVivo) - data(b.aoVivo))[0];
-const foto = d => `<img src="${e(d.foto)}" alt="${e(d.docente)}" loading="lazy">`;
-const temEmenta = d => d.status === 'aprovada' && (d.ementa || d.original);
+const terminou = d => { const x = data(d.aoVivo); if (!x) return false; x.setHours(22); return x < agora; };
+const proxima = disciplinas.filter(d => data(d.aoVivo) && !terminou(d)).sort((a, b) => data(a.aoVivo) - data(b.aoVivo))[0];
+const foto = d => `<img src="${e(d.foto || 'assets/marca/docente.svg')}" alt="${e(d.docente)}" loading="lazy">`;
 const linkedin = d => d.linkedin ? `<a href="${e(d.linkedin)}" target="_blank" rel="noopener">Ver perfil no LinkedIn</a>` : '<span class="doc">LinkedIn não informado</span>';
 const datas = d => [
   ['Conteúdo gravado liberado em', d.gravada],
@@ -25,25 +29,24 @@ const datas = d => [
 /* ---------- abertura ---------- */
 if (proxima) {
   const c = curto(proxima.aoVivo), dias = Math.round((data(proxima.aoVivo) - hoje) / 864e5);
-  $('#proxima').innerHTML = `<div class="prox"><div class="prox-t"><span>Próxima aula ao vivo</span>
-    <p class="data">${c.dia}/${proxima.aoVivo.slice(3, 5)}</p>
-    <p class="quando">${proxima.dia}, ${proxima.horario}, ${dias === 0 ? 'hoje' : dias === 1 ? 'amanhã' : `em ${dias} dias`}</p>
-    <h2>${e(proxima.nome)}</h2><p class="doc">${e(proxima.docente)}</p>
-    <button class="bt ouro" data-abrir="${proxima.id}">Ver detalhes</button></div>${foto(proxima).replace(' loading="lazy"', '')}</div>`;
+  $('#proxima').innerHTML = `<div class="prox"><div class="retrato">${foto(proxima).replace(' loading="lazy"', '')}</div>
+    <p class="data">${c.dia} ${c.mes}<small>${proxima.dia}, ${proxima.horario}</small></p>
+    <div class="txt"><p class="rot">Próxima aula ao vivo, ${dias === 0 ? 'hoje' : dias === 1 ? 'amanhã' : `em ${dias} dias`}</p><h2>${e(proxima.nome)}</h2><p>com ${e(proxima.docente)}</p></div>
+    <button class="bt tinta" data-abrir="${proxima.id}">Ver detalhes</button></div>`;
 }
-const semDia = s => s.split(', ')[1];
-$('#numeros').innerHTML = [['Disciplinas', info.totalDisciplinas], ['Carga horária', info.totalHoras + 'h'], ['Duração', info.duracao], ['Trilhas', trilhas.length], ['Início', semDia(info.inicio), 'd'], ['Término', semDia(info.termino), 'd']]
+const semDia = s => (s || '').split(', ')[1] || s || 'A definir';
+$('#numeros').innerHTML = [['Disciplinas', info.totalDisciplinas], ['Carga horária', info.totalHoras + 'h'], ['Duração', String(info.duracao || '').replace(/^(\d+) (.*)$/, '$1<small>$2</small>')], ['Trilhas', trilhas.length], ['Início', semDia(info.inicio), 'd'], ['Término', semDia(info.termino), 'd']]
   .map(([a, b, k]) => `<div class="${k || ''}"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
-$('#avisos').innerHTML = `<p><strong>Recesso:</strong> ${info.recesso.inicio} a ${info.recesso.fim}. Não haverá aulas neste período.</p>` +
-  info.feriados.map(f => `<p><strong>${f.nome} (${f.data}):</strong> aula remarcada para ${f.aulaRemarcada}.</p>`).join('');
+$('#avisos').innerHTML = (info.recesso?.inicio ? `<p><strong>Recesso:</strong> ${info.recesso.inicio} a ${info.recesso.fim}. Não haverá aulas neste período.</p>` : '') +
+  (info.feriados || []).filter(f => f.aulaRemarcada).map(f => `<p><strong>${f.nome} (${f.data}):</strong> aula remarcada para ${f.aulaRemarcada}.</p>`).join('');
 $('#jornada-lista').innerHTML = jornada.componentes.map(c => `<li>${e(c.nome)}<b>${c.horas}h</b></li>`).join('');
-$('#leque').innerHTML = [0, 12, 11, 19, 22, 25].map(i => fundos[i]).map(f => `<img src="${f.mini}" alt="" loading="lazy">`).join('');
+$('#leque').innerHTML = [22, 4, 1, 25].map(i => fundos[i]).map(f => `<img src="${f.mini}" alt="" loading="lazy">`).join('');
 
 /* ---------- lista e mês ---------- */
-let trilhaSel = -1, modo = 'lista', ref = proxima ? data(proxima.aoVivo) : data(info.inicioCurto);
+let trilhaSel = -1, modo = 'lista', ref = (proxima && data(proxima.aoVivo)) || data(info.inicioCurto) || hoje;
 let mes = new Date(ref.getFullYear(), ref.getMonth(), 1);
-$('#filtros').innerHTML = `<button data-t="-1" aria-pressed="true">Todas as trilhas</button>` +
-  trilhas.map(t => `<button data-t="${t.id}" aria-pressed="false" style="--cor:var(--t${t.id})">${e(t.nome)} (${disciplinas.filter(d => d.trilha === t.id).length})</button>`).join('');
+$('#filtros').innerHTML = trilhas.map(t => { const g = disciplinas.filter(d => d.trilha === t.id), f = g.filter(terminou).length;
+  return `<button data-t="${t.id}" aria-pressed="false" style="--cor:var(--t${t.id})"><i>${String(t.id).padStart(2, '0')}</i><strong>${e(t.nome)}</strong><span>${e(t.descricao || '')}</span><small>${g.length} disciplinas${f === g.length && f ? ', concluída' : f ? `, ${f} realizadas` : ''}</small><u style="width:${g.length ? f / g.length * 100 : 0}%"></u></button>`; }).join('');
 const filtradas = () => { const q = semAcento($('#busca').value.trim());
   return disciplinas.filter(d => (trilhaSel < 0 || d.trilha === trilhaSel) && (!q || semAcento(`${d.nome} ${nomeTrilha(d)} ${d.docente}`).includes(q))); };
 const linha = d => { const c = curto(d.aoVivo), ehProx = d === proxima;
@@ -58,27 +61,37 @@ const vista = {
     return `<section class="grupo" style="--cor:var(--t${t.id})"><header><h3>${t.id ? `Trilha ${t.id}: ` : ''}${e(t.nome)}</h3>${t.id ? `<span>${g.length} ${g.length > 1 ? 'disciplinas' : 'disciplina'}</span>` : ''}</header>${g.map(linha).join('')}</section>`; }).join(''); },
   mes(l) {
     const a = mes.getFullYear(), m = mes.getMonth(), ult = new Date(a, m + 1, 0).getDate(), ini = mes.getDay();
-    const evs = l.flatMap(d => [['gravada', 'Conteúdo gravado', d.gravada], ['v', 'Aula ao vivo', d.aoVivo], ['ent', 'Prazo de entrega', d.entrega]].filter(x => x[2]).map(([k, r, s]) => ({k, r, d, q: data(s)})))
+    const evs = l.flatMap(d => [['gravada', 'Conteúdo gravado', d.gravada], ['v', 'Aula ao vivo', d.aoVivo], ['ent', 'Prazo de entrega', d.entrega]].filter(x => data(x[2])).map(([k, r, s]) => ({k, r, d, q: data(s)})))
       .filter(x => x.q.getFullYear() === a && x.q.getMonth() === m).sort((x, y) => x.q - y.q);
-    const r0 = data(info.recesso.inicio), r1 = data(info.recesso.fim); let cel = '';
+    const r0 = data(info.recesso?.inicio), r1 = data(info.recesso?.fim); let cel = '';
     for (let i = 0; i < Math.ceil((ini + ult) / 7) * 7; i++) { const n = i - ini + 1; if (n < 1 || n > ult) { cel += '<div class="cel fora"></div>'; continue; }
-      const q = new Date(a, m, n), do_ = evs.filter(x => +x.q === +q), rec = q >= r0 && q <= r1, fer = info.feriados.find(f => +data(f.data) === +q);
+      const q = new Date(a, m, n), do_ = evs.filter(x => +x.q === +q), rec = r0 && q >= r0 && q <= r1, fer = (info.feriados || []).find(f => +data(f.data) === +q);
       const ev0 = do_.find(x => x.k === 'v') || do_[0];
       cel += `<div class="cel ${do_.length ? 'tem' : ''} ${rec ? 'rec' : ''} ${+q === +hoje ? 'hoje' : ''}" ${ev0 ? `style="${cor(ev0.d)}"` : ''}><span>${n}</span>${rec && (n === 1 || +q === +r0) ? '<small>Recesso</small>' : ''}${fer ? `<small>${fer.nome}</small>` : ''}${do_.map(x => `<button class="ev ${x.k}" data-abrir="${x.d.id}" style="${cor(x.d)}"><i>${x.r}</i>${e(x.d.nome)}</button>`).join('')}</div>`; }
-    const lim0 = data(info.inicioCurto), lim1 = data(info.terminoCurto);
+    const lim0 = data(info.inicioCurto) || new Date(2020, 0), lim1 = data(info.terminoCurto) || new Date(2040, 0);
     return `<div class="mes-cab"><h3>${MES[m]} de ${a}</h3><button data-mes="-1" ${mes <= lim0 ? 'disabled' : ''}>Anterior</button><button data-mes="1" ${new Date(a, m + 1, 1) > lim1 ? 'disabled' : ''}>Próximo</button></div>
     <div class="grade">${['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(x => `<b>${x}</b>`).join('')}${cel}</div>
     <ul class="agenda">${evs.map(x => `<li><button data-abrir="${x.d.id}" style="${cor(x.d)}"><b>${String(x.q.getDate()).padStart(2, '0')}</b><div>${e(x.d.nome)}<span>${x.r}</span></div></button></li>`).join('') || '<li class="vazio">Nenhuma atividade neste mês com os filtros selecionados.</li>'}</ul>`; }
 };
 const desenhar = () => { const l = filtradas();
+  $('#filtro-ativo').innerHTML = trilhaSel > 0 ? `<button>Mostrando a Trilha ${trilhaSel}. Ver todas</button>` : '';
   $('#lista').innerHTML = l.length ? vista[modo](l) : '<p class="vazio">Nenhuma disciplina encontrada com os filtros selecionados.</p>'; };
 $('#busca').addEventListener('input', desenhar);
-$('#filtros').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; trilhaSel = +b.dataset.t;
-  $$('#filtros button').forEach(x => x.setAttribute('aria-pressed', x === b)); 
-  if (modo === 'mes' && trilhaSel > 0) { const g = disciplinas.filter(d => d.trilha === trilhaSel), q = data((g.find(d => !terminou(d)) || g[0]).aoVivo); mes = new Date(q.getFullYear(), q.getMonth(), 1); }
-  desenhar(); });
+$('#filtros').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; const n = +b.dataset.t; trilhaSel = n === trilhaSel ? -1 : n;
+  $$('#filtros button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.t === trilhaSel));
+  if (modo === 'mes' && trilhaSel > 0) { const g = disciplinas.filter(d => d.trilha === trilhaSel), q = data((g.find(d => !terminou(d)) || g[0]).aoVivo); if (q) mes = new Date(q.getFullYear(), q.getMonth(), 1); }
+  desenhar(); if (trilhaSel > 0) $('#disciplinas').scrollIntoView(); });
+$('#filtro-ativo').addEventListener('click', ev => { if (ev.target.closest('button')) { trilhaSel = -1; $$('#filtros button').forEach(x => x.setAttribute('aria-pressed', false)); desenhar(); } });
 for (const m of ['lista', 'mes']) $('#modo-' + m).addEventListener('click', () => { modo = m; for (const k of ['lista', 'mes']) $('#modo-' + k).setAttribute('aria-pressed', k === m); desenhar(); });
 desenhar();
+
+const baixarIcs = (l, nome) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([MBA.ics(l, cal)], {type: 'text/calendar;charset=utf-8'})); a.download = nome + '.ics'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); };
+$('#agenda-toda').addEventListener('click', () => baixarIcs(disciplinas, 'mba-calendario-' + cal.id));
+
+/* ---------- docentes ---------- */
+const gente = new Map(); for (const d of disciplinas) if (d.docente && d.docente !== 'A informar') { const k = d.foto || d.docente; if (!gente.has(k)) gente.set(k, {nome: d.docente, foto: d, l: []}); gente.get(k).l.push(d); }
+$('#docentes').innerHTML = [...gente.values()].map(g => `<article>${foto(g.foto)}<div><h3>${e(g.nome)}</h3>${g.l.map(d => `<button data-abrir="${d.id}">${e(d.nome)}</button>`).join('')}</div></article>`).join('');
+$$('[data-passo]').forEach(b => b.addEventListener('click', () => $('#docentes').scrollBy({left: b.dataset.passo * 636, behavior: 'smooth'})));
 
 /* ---------- detalhe da disciplina ---------- */
 const abrir = id => { const d = porId(id), dl = $('#detalhe'); dl.style.cssText = cor(d);
@@ -86,11 +99,12 @@ const abrir = id => { const d = porId(id), dl = $('#detalhe'); dl.style.cssText 
   <div class="dlg">${d.remarcada && d.obs ? `<p class="aviso">${e(d.obs)}</p>` : ''}<dl class="datas">${datas(d)}</dl>
   <div class="quem">${foto(d)}<div><h3>${e(d.docente)}</h3>${linkedin(d)}</div></div>
   <strong>Jornada de Valor (10h)</strong><div class="barrinha">${jornada.componentes.map(c => `<span title="${e(c.nome)}">${c.horas}h</span>`).join('')}</div>
-  <p class="acoes">${temEmenta(d) ? `<a class="bt tinta" href="#ementa-${d.id}">Ver ementa completa</a>` : ''}<a class="bt linha" href="calendario/disciplina-${d.id}.ics" download>Adicionar à agenda</a></p>
+  <p class="acoes">${temEmenta(d) ? `<a class="bt tinta" href="#ementa-${d.id}">Ver ementa completa</a>` : ''}<button class="bt linha" data-ics="${d.id}">Adicionar à agenda</button></p>
   ${temEmenta(d) ? '' : '<p class="nota">A ementa desta disciplina ainda não foi publicada.</p>'}</div>`;
   if (!dl.open) dl.showModal(); dl.scrollTop = 0; };
 document.addEventListener('click', ev => { const t = ev.target;
   if (t.closest('[data-fechar]') || t.tagName === 'DIALOG') return t.closest('dialog').close();
+  const ic = t.closest('[data-ics]'); if (ic) { const d = porId(+ic.dataset.ics); return baixarIcs([d], 'mba-' + MBA.slug(d.nome)); }
   const m = t.closest('[data-mes]'); if (m) { mes = new Date(mes.getFullYear(), mes.getMonth() + +m.dataset.mes, 1); return desenhar(); }
   const r = t.closest('[data-rolar]'); if (r) { ev.preventDefault(); return $('#' + r.dataset.rolar).scrollIntoView(); }
   if (t.closest('a')) { const dl = t.closest('dialog'); if (dl && t.closest('a').hash) dl.close(); return; }
@@ -107,15 +121,12 @@ $('#filtros-fundos').addEventListener('click', ev => { const b = ev.target.close
 const ampliar = i => { const f = fundos[i], dl = $('#ampliada'); dl.innerHTML = `<button class="fechar" data-fechar aria-label="Fechar">×</button><img src="${f.jpg}" alt="${e(f.alt)}" width="${f.w}" height="${f.h}" style="width:100%;height:auto" onerror="this.onerror=null;this.src='${f.mini}'"><div class="pe"><h3>${e(f.nome)}</h3>${baixar(f)}</div>`; dl.showModal(); };
 
 /* ---------- ementa ---------- */
-const sec = (t, h) => h ? `<section><h2>${t}</h2>${h}</section>` : '';
-const itens = (l, tag, c) => l?.length ? `<${tag} class="${c || ''}">${l.map(x => `<li><span>${e(x)}</span></li>`).join('')}</${tag}>` : '';
-const par = s => s ? `<p>${e(s)}</p>` : '';
 const ementa = d => { const c = d.ementa, k = disciplinas.indexOf(d), an = disciplinas[k - 1], pr = disciplinas[k + 1];
   $('#ementa').style.cssText = cor(d);
-  $('#ementa').innerHTML = `<header class="faixa areia em-topo"><a class="voltar" href="#calendario">Voltar ao calendário</a><h1>${e(d.nome)}</h1><p class="tr">${d.trilha ? `Disciplina ${d.numero}, ${e(nomeTrilha(d))}` : 'Abertura'}</p></header>
-  <div class="faixa creme em-corpo"><div class="em-texto">${c && temEmenta(d) ? `<p class="resumo">${e(c.resumo)}</p>` + sec('Objetivo geral', par(c.objetivoGeral)) + sec('Objetivos específicos', itens(c.objetivosEspecificos, 'ul')) + sec('Conteúdo programático', itens(c.conteudoProgramatico, 'ol')) + sec('Metodologia', par(c.metodologia)) + sec('Avaliação', par(c.avaliacao)) + sec('Bibliografia', itens(c.bibliografia, 'ul', 'biblio'))
+  $('#ementa').innerHTML = `<header class="faixa em-topo"><div><a class="voltar" href="#calendario">Voltar ao calendário</a><h1>${e(d.nome)}</h1><p class="tr">${d.trilha ? `Disciplina ${d.numero}, ${e(nomeTrilha(d))}` : 'Abertura'}</p></div>${foto(d)}</header>
+  <div class="faixa creme em-corpo"><div class="em-texto">${c && temEmenta(d) ? ementaHTML(c)
     : temEmenta(d) ? '<h2>Ementa disponível</h2><p>A ementa desta disciplina está disponível para download no arquivo original.</p>' : '<h2>Ementa não disponível</h2><p>A ementa desta disciplina ainda não foi publicada.</p>'}</div>
-  <aside class="ficha">${foto(d)}<div><h3>${e(d.docente)}</h3>${linkedin(d)}<dl class="datas">${c?.cargaHoraria ? `<div><dt>Carga horária</dt><dd>${e(c.cargaHoraria)}</dd></div>` : ''}${datas(d)}</dl>
+  <aside class="ficha"><div><h3>${e(d.docente)}</h3>${linkedin(d)}<dl class="datas">${c?.cargaHoraria ? `<div><dt>Carga horária</dt><dd>${e(c.cargaHoraria)}</dd></div>` : ''}${datas(d)}</dl>
   ${temEmenta(d) && d.pdf ? `<a class="bt tinta" href="${d.pdf}" download>Baixar ementa em PDF</a>` : ''}${temEmenta(d) && d.original ? `<a class="bt linha" href="${d.original}" download>Baixar arquivo original</a>` : ''}</div></aside>
   <nav class="vizinhas" aria-label="Outras disciplinas">${an ? `<a href="#ementa-${an.id}">Anterior: ${e(an.nome)}</a>` : ''}${pr ? `<a href="#ementa-${pr.id}">Próxima: ${e(pr.nome)}</a>` : ''}</nav></div>`; };
 
@@ -147,7 +158,8 @@ const pergunta = () => { const [k, q, op] = PERG[passo];
   $('#pv').addEventListener('click', () => { passo--; guardar(); plano(true); }); };
 const resultado = () => { const o = OBJ[resp.objetivo], a = AREA[resp.area], h = +resp.disponibilidade;
   const tri = [...new Set([a[0][0], o[0][0], a[0][1], o[0][1]])].slice(0, 2).map(i => trilhas.find(t => t.id === i));
-  const chave = [...new Set([...a[1], ...o[1], 2, 22, 11])].slice(0, 5).map(porId).sort((x, y) => data(x.aoVivo) - data(y.aoVivo));
+  const chave = [...new Set([...a[1], ...o[1], 2, 22, 11])].map(porId).filter(Boolean).slice(0, 5)
+    .sort((x, y) => data(x.aoVivo) - data(y.aoVivo));
   const p = proxima, extra = h * 2 - 10;
   $('#plano').innerHTML = `<div class="pl"><h2>Seu plano de estudos está pronto</h2><p>Montado com as suas respostas e as datas oficiais do calendário.</p><p class="acoes nao-imprime" style="margin:22px 0 34px"><button class="bt tinta" id="salvar">Salvar ou imprimir</button><button class="bt linha" id="refazer">Refazer</button></p>
   <section><h2>Seu perfil</h2><p>Objetivo: ${rot('objetivo', resp.objetivo).toLowerCase()}. Atuação: ${rot('area', resp.area)}. Experiência: ${rot('experiencia', resp.experiencia).toLowerCase()}.</p><p>${EXP[resp.experiencia]}</p></section>
@@ -158,7 +170,7 @@ const resultado = () => { const o = OBJ[resp.objetivo], a = AREA[resp.area], h =
   ${p ? `<section><h2>Seu próximo ciclo: ${e(p.nome)}</h2><ul>${p.gravada ? `<li><strong>A partir de ${p.gravada}:</strong> aula gravada e leitura da ementa.</li>` : ''}<li><strong>${p.aoVivo}, ${p.horario}:</strong> aula ao vivo com ${e(p.docente)}.</li>${p.atividades ? `<li><strong>${p.atividades}:</strong> quizzes, práticas e trabalho em grupo.</li>` : ''}${p.entrega ? `<li><strong>${p.entrega}:</strong> prazo de entrega.</li>` : ''}</ul></section>` : ''}
   <section><h2>O que você quer resolver</h2><p>Seu desafio: <q>${e(resp.desafio.trim())}</q></p><p>Sua expectativa: <q>${e(resp.expectativa.trim())}</q></p><p>Mantenha as duas frases à vista. Ao final de cada disciplina, escreva uma linha sobre como o conteúdo contribui para elas.</p></section>
   <section><h2>Rede de contatos</h2><p>Escolha dois colegas de áreas diferentes da sua a cada trilha e troque com eles a aplicação prática de cada tema.</p></section>
-  <section><h2>Próximos passos</h2><ul><li>Adicione o <a href="calendario/mba-calendario-completo.ics" download>calendário completo</a> à sua agenda.</li>${p ? `<li>Leia a ementa de ${temEmenta(p) ? `<a href="#ementa-${p.id}">${e(p.nome)}</a>` : e(p.nome)}.</li>` : ''}<li>Reserve na semana os horários fixos de leitura e prática.</li></ul></section></div>`;
+  <section><h2>Próximos passos</h2><ul><li>Adicione o <a href="#calendario">calendário completo</a> à sua agenda.</li>${p ? `<li>Leia a ementa de ${temEmenta(p) ? `<a href="#ementa-${p.id}">${e(p.nome)}</a>` : e(p.nome)}.</li>` : ''}<li>Reserve na semana os horários fixos de leitura e prática.</li></ul></section></div>`;
   $('#salvar').addEventListener('click', () => window.print()); $('#refazer').addEventListener('click', () => { passo = 0; resp = {}; guardar(); plano(true); }); };
 const plano = subir => { passo >= PERG.length ? resultado() : pergunta(); if (subir && $('#plano').getBoundingClientRect().top < 0) $('#plano').scrollIntoView(); };
 
@@ -172,8 +184,10 @@ const rota = () => { const h = location.hash.slice(1), m = /^ementa-(\d+)$/.exec
   document.title = d ? `Ementa: ${d.nome}` : TIT[v];
   $$('#links a:not(.bt)').forEach(a => a.hash === '#' + (d ? 'calendario' : h || 'calendario') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   $('#links').classList.remove('on'); $('#menu').setAttribute('aria-expanded', false);
-  if (h === 'jornada') $('#sec-jornada').scrollIntoView(); else if (h !== 'conteudo' && atual !== undefined) scrollTo({top: 0, behavior: 'instant'});
-  atual = v; };
+  if (['jornada', 'docentes', 'disciplinas'].includes(h)) $(h === 'disciplinas' ? '#disciplinas' : '#sec-' + h).scrollIntoView(); else if (h !== 'conteudo' && atual !== undefined) scrollTo({top: 0, behavior: 'instant'});
+  atual = v; claro(); };
+const claro = () => { const v = $('[data-vista]:not([hidden])'), c = v?.querySelector('section,header'); $('.barra').classList.toggle('clara', !!c && c.getBoundingClientRect().bottom < 110 || (v?.dataset.vista === 'fundos-zoom' && scrollY > 60)); };
+addEventListener('scroll', claro, {passive: true});
 addEventListener('hashchange', rota); rota();
 $('#menu').addEventListener('click', () => { const on = $('#links').classList.toggle('on'); $('#menu').setAttribute('aria-expanded', on); });
-}
+})();
