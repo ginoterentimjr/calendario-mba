@@ -75,13 +75,18 @@ $('#filtros').innerHTML = trilhas.map(t => { const g = disciplinas.filter(d => d
   return `<button data-t="${t.id}" aria-pressed="false" style="--cor:var(--t${t.id})"><i>${String(t.id).padStart(2, '0')}</i><strong>${e(t.nome)}</strong><span>${e(t.descricao || '')}</span><small>${g.length} disciplinas${f === g.length && f ? ', concluída' : f ? `, ${f} realizadas` : ''}</small><u style="width:${g.length ? f / g.length * 100 : 0}%"></u></button>`; }).join('');
 const filtradas = () => { const q = semAcento($('#busca').value.trim());
   return disciplinas.filter(d => (trilhaSel < 0 || d.trilha === trilhaSel) && (!q || semAcento(`${d.nome} ${nomeTrilha(d)} ${d.docente}`).includes(q))); };
+/* Pionira: a disciplina já liberada abre a própria trilha; as próximas convidam a explorar */
+const CONVITE = 'Acesse a Pionira para explorar gratuitamente o conteúdo do MBA!';
+const liberada = d => { const x = data(d.gravada) || data(d.aoVivo); return !!(x && x <= hoje && (d.pionira || cal.pionira)); };
+const pionira = (d, grande) => { const ok = liberada(d), u = ok ? d.pionira || cal.pionira : 'https://pionira.tec.br/', rot = ok ? (grande ? 'Abrir a trilha na Pionira' : 'Abrir na Pionira') : (grande ? CONVITE : 'Explorar a Pionira');
+  return `<a class="pio ${ok ? 'aberta' : ''} ${grande ? 'grande' : ''}" href="${e(u)}" target="_blank" rel="noopener" title="${ok ? `Abrir a trilha de ${e(d.nome)} na Pionira` : CONVITE}"><img src="assets/marca/pionira.png" alt="" width="34" height="34"><span>${rot}</span></a>`; };
 const linha = d => { const c = curto(d.aoVivo), ehProx = d === proxima;
   return `<div class="disc ${terminou(d) ? 'feita' : ''} ${ehProx ? 'prox-aula' : ''}" data-abrir="${d.id}" style="${cor(d)}">
   <div class="dt"><b>${c.dia}</b><span>${c.mes} ${c.ano}</span></div>
   <div class="quem">${foto(d)}<div><h4><button data-abrir="${d.id}">${d.numero ? d.numero + '. ' : ''}${e(d.nome)}</button></h4><span class="doc">${e(d.docente)}</span>
   ${ehProx ? '<br><span class="selo">Próxima aula ao vivo</span>' : ''}${d.remarcada ? '<br><span class="selo">Remarcada</span>' : ''}</div></div>
   <dl class="pares">${[['Gravada', d.gravada], ['Atividades', d.atividades], ['Entrega', d.entrega]].filter(x => x[1]).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('') || `<div><dt>${d.dia}</dt><dd>${d.horario}</dd></div>`}</dl>
-  ${temEmenta(d) ? `<a class="ver" href="#ementa-${d.id}">Ver ementa</a>` : '<span class="sem">Ementa ainda não publicada</span>'}</div>`; };
+  <div class="fim">${temEmenta(d) ? `<a class="ver" href="#ementa-${d.id}">Ver ementa</a>` : '<span class="sem">Ementa ainda não publicada</span>'}${pionira(d)}</div></div>`; };
 const vista = {
   lista(l) { return [{id: 0, nome: 'Abertura'}, ...trilhas].map(t => { const g = l.filter(d => d.trilha === t.id); if (!g.length) return '';
     return `<section class="grupo" style="--cor:var(--t${t.id})"><header><h3>${t.id ? `Trilha ${t.id}: ` : ''}${e(t.nome)}</h3>${t.id ? `<span>${g.length} ${g.length > 1 ? 'disciplinas' : 'disciplina'}</span>` : ''}</header>${g.map(linha).join('')}</section>`; }).join(''); },
@@ -121,7 +126,7 @@ if (esp.length) { const segredo = esp.every(x => x.situacao === 'surpresa');
   $('#esp-titulo').innerHTML = segredo ? 'Grandes nomes, <em>ainda em segredo</em>' : 'Aulas especiais com <em>grandes nomes</em>';
   $('#esp-texto').textContent = segredo ? 'Convidados especiais vão se juntar à jornada desta turma. Cada cartão guarda um nome, que será revelado no momento certo.' : 'Autores e pensadores que são referência no mundo conversam ao vivo com a turma.';
   $('#especiais').innerHTML = esp.map(x => x.situacao === 'surpresa' ? `<article class="surpresa"><i aria-hidden="true">?</i><div><p>Convidado especial</p><h3>A revelar</h3></div></article>`
-    : `<article class="${x.situacao}"><img src="${e(x.foto)}" alt="${e(x.nome)}" loading="lazy"><div><p>${SIT[x.situacao]}</p><h3>${e(x.nome)}</h3><span>${e(x.apresentacao)}</span>${x.tema ? `<q>${e(x.tema)}</q>` : ''}<b>${e(x.quando)}</b></div></article>`).join('');
+    : `<article class="${x.situacao}"><img src="${e(x.foto)}" alt="${e(x.nome)}" loading="lazy"><div><p>${SIT[x.situacao]}</p><h3>${e(x.nome)}</h3><span>${e(x.apresentacao)}</span>${x.tema ? `<q>${e(x.tema)}</q>` : ''}<b>${e(x.quando)}</b>${x.pionira ? `<a class="pio aberta" href="${e(x.pionira)}" target="_blank" rel="noopener"><img src="assets/marca/pionira.png" alt="" width="34" height="34"><span>Rever na Pionira</span></a>` : ''}</div></article>`).join('');
 } else $('#sec-especiais').hidden = true;
 
 /* ---------- docentes ---------- */
@@ -135,6 +140,7 @@ const abrir = id => { const d = porId(id), dl = $('#detalhe'); dl.style.cssText 
   dl.innerHTML = `<div class="dlg-topo"><h2 id="detalhe-nome">${e(d.nome)}</h2><p>${d.trilha ? `Disciplina ${d.numero}, Trilha ${d.trilha}: ${e(nomeTrilha(d))}` : 'Abertura'}</p><button class="fechar" data-fechar aria-label="Fechar">×</button></div>
   <div class="dlg">${d.obs ? `<p class="aviso">${e(d.obs)}</p>` : ''}<dl class="datas">${datas(d)}</dl>
   <div class="quem">${foto(d)}<div><h3>${e(d.docente)}</h3>${linkedin(d)}</div></div>
+  ${pionira(d, true)}
   <strong>Jornada de Valor (10h)</strong><div class="barrinha">${jornada.componentes.map(c => `<span title="${e(c.nome)}">${c.horas}h</span>`).join('')}</div>
   <p class="acoes">${temEmenta(d) ? `<a class="bt tinta" href="#ementa-${d.id}">Ver ementa completa</a>` : ''}<button class="bt linha" data-ics="${d.id}">Adicionar à agenda</button></p>
   ${temEmenta(d) ? '' : '<p class="nota">A ementa desta disciplina ainda não foi publicada.</p>'}</div>`;
@@ -164,7 +170,7 @@ const ementa = d => { const c = d.ementa, k = disciplinas.indexOf(d), an = disci
   <div class="faixa creme em-corpo"><div class="em-texto">${c && temEmenta(d) ? ementaHTML(c)
     : temEmenta(d) ? '<h2>Ementa disponível</h2><p>A ementa desta disciplina está disponível para download no arquivo original.</p>' : '<h2>Ementa não disponível</h2><p>A ementa desta disciplina ainda não foi publicada.</p>'}</div>
   <aside class="ficha"><div><h3>${e(d.docente)}</h3>${linkedin(d)}<dl class="datas">${c?.cargaHoraria ? `<div><dt>Carga horária</dt><dd>${e(c.cargaHoraria)}</dd></div>` : ''}${datas(d)}</dl>
-  ${temEmenta(d) && d.pdf ? `<a class="bt tinta" href="${d.pdf}" download>Baixar ementa em PDF</a>` : ''}${temEmenta(d) && d.original ? `<a class="bt linha" href="${d.original}" download>Baixar arquivo original</a>` : ''}</div></aside>
+  ${temEmenta(d) && d.pdf ? `<a class="bt tinta" href="${d.pdf}" download>Baixar ementa em PDF</a>` : ''}${temEmenta(d) && d.original ? `<a class="bt linha" href="${d.original}" download>Baixar arquivo original</a>` : ''}${pionira(d, true)}</div></aside>
   <nav class="vizinhas" aria-label="Outras disciplinas">${an ? `<a href="#ementa-${an.id}">Anterior: ${e(an.nome)}</a>` : ''}${pr ? `<a href="#ementa-${pr.id}">Próxima: ${e(pr.nome)}</a>` : ''}</nav></div>`; };
 
 /* ---------- plano de estudos ---------- */
