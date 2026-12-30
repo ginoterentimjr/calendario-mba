@@ -2185,5 +2185,66 @@
     "cargaHoraria": "10 horas"
    }
   }
+ ],
+ "especiais": [
+  {
+   "nome": "Yu-kai Chou",
+   "foto": "assets/convidados/yu-kai-chou.jpg",
+   "apresentacao": "Criador do framework Octalysis, referência mundial em gamificação",
+   "tema": "",
+   "quando": "Fevereiro de 2027",
+   "situacao": "proxima"
+  },
+  {
+   "nome": "John Elkington",
+   "foto": "assets/convidados/john-elkington.jpg",
+   "apresentacao": "Criador do conceito Triple Bottom Line",
+   "tema": "",
+   "quando": "Data a definir",
+   "situacao": "confirmada"
+  },
+  {
+   "nome": "Michael Pace",
+   "foto": "assets/convidados/michael-pace.jpg",
+   "apresentacao": "Vice-presidente da GPM, referência em projetos sustentáveis",
+   "tema": "",
+   "quando": "Data a definir",
+   "situacao": "confirmada"
+  },
+  {
+   "situacao": "surpresa"
+  },
+  {
+   "nome": "José Salibi Neto",
+   "foto": "assets/convidados/jose-salibi-neto.jpg",
+   "apresentacao": "Cofundador da HSM",
+   "tema": "Conversa com José Salibi Neto",
+   "quando": "14/12/2026",
+   "situacao": "realizada"
+  },
+  {
+   "nome": "Walter R. Stahel",
+   "foto": "assets/convidados/walter-stahel.jpg",
+   "apresentacao": "Pioneiro da economia circular e fundador do Product-Life Institute",
+   "tema": "A economia circular: principais oportunidades a serem exploradas",
+   "quando": "22/09/2026",
+   "situacao": "realizada"
+  },
+  {
+   "nome": "Geoffrey Moore",
+   "foto": "assets/convidados/geoffrey-moore.jpg",
+   "apresentacao": "Autor de Crossing the Chasm",
+   "tema": "Cruzando o abismo do valor: como produtos conquistam mercados",
+   "quando": "29/05/2026",
+   "situacao": "realizada"
+  },
+  {
+   "nome": "Manuel Pais",
+   "foto": "assets/convidados/manuel-pais.jpg",
+   "apresentacao": "Coautor de Team Topologies",
+   "tema": "Valor em perspectiva: Team Topologies",
+   "quando": "19/05/2026",
+   "situacao": "realizada"
+  }
  ]
 }

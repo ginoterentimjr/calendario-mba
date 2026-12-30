@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/marca/mba.png">
 <link rel="preload" href="assets/fontes/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fotos/abertura.jpg" as="image">
-<link rel="stylesheet" href="estilo.css?v=4">
+<link rel="stylesheet" href="estilo.css?v=5">
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
@@ -20,6 +20,7 @@
     <div class="links" id="links">
       <a href="#calendario">Calendário</a>
       <a href="#docentes">Docentes</a>
+      <a href="#especiais">Aulas especiais</a>
       <a href="#jornada">Jornada</a>
       <a href="#fundos-zoom">Fundos para Zoom</a>
       <a href="#plano-de-estudos">Plano de estudos</a>
@@ -46,6 +47,11 @@
     <dl class="numeros" id="numeros"></dl>
     <div class="cab"><h2>As trilhas da <em>jornada</em></h2><p>Escolha uma trilha para ver somente as disciplinas dela.</p></div>
     <div class="trilhas" id="filtros" role="group" aria-label="Filtrar por trilha"></div>
+  </section>
+
+  <section class="faixa noite" id="sec-especiais">
+    <div class="cab"><h2 id="esp-titulo"></h2><p id="esp-texto"></p></div>
+    <div class="especiais" id="especiais"></div>
   </section>
 
   <section class="faixa creme" id="disciplinas">
@@ -119,6 +125,6 @@
 <dialog id="detalhe" aria-labelledby="detalhe-nome"></dialog>
 <dialog id="ampliada" aria-label="Fundo ampliado"></dialog>
 <script src="nucleo.js?v=4"></script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

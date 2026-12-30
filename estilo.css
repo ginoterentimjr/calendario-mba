@@ -85,6 +85,18 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .agenda{display:none}
 
 
+/* aulas especiais */
+.noite .cab>p{color:#cfd4d9}
+.especiais{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.especiais article{position:relative;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:#1b222b;transition:transform .3s,box-shadow .3s}.especiais article:hover{transform:translateY(-6px)}
+.especiais img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}.especiais .realizada img{filter:grayscale(1);transition:filter .6s}.especiais .realizada:hover img{filter:none}
+.especiais div{display:flex;flex-direction:column;flex:1;padding:20px 22px 24px}.especiais div>p{font-size:14px;font-weight:600;color:#ecc58c;margin-bottom:6px}.especiais h3{font-size:24px;margin-bottom:8px}.especiais span{font-size:16px;line-height:1.4;color:#cfd4d9}.especiais q{quotes:none;font:italic 600 17px/1.35 Playfair,Georgia,serif;margin-top:14px;color:#efe9de}.especiais b{margin-top:auto;padding-top:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.especiais .proxima{box-shadow:0 0 0 2px #ecc58c,0 24px 60px #cda46f40}
+.especiais .surpresa{min-height:440px;background:linear-gradient(150deg,#8a5f2c,#d9b071 28%,#fbe6bd 48%,#c99a58 68%,#8f642f);color:#24180a;box-shadow:inset 0 0 0 1px #fff3,0 24px 60px #cda46f33}
+.surpresa::before{content:"";position:absolute;inset:12px;border:1px solid #24180a59;border-radius:7px}
+.surpresa::after{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(105deg,transparent 44%,#fff9 50%,transparent 56%);animation:brilho 5.5s ease-in-out infinite}.surpresa:nth-child(2)::after{animation-delay:.5s}.surpresa:nth-child(3)::after{animation-delay:1s}.surpresa:nth-child(4)::after{animation-delay:1.5s}@keyframes brilho{0%,35%{transform:translateX(-60%)}75%,100%{transform:translateX(60%)}}
+.surpresa i{flex:1;display:grid;place-items:center;font:italic 600 210px/1 Playfair,Georgia,serif;letter-spacing:0;padding-top:24px}.especiais .surpresa div{flex:none;padding:0 32px 36px;text-align:center}.especiais .surpresa div>p{color:#24180a}.especiais .surpresa h3{font-size:28px;margin:0}
+
 /* docentes */
 .setas{display:flex;gap:10px;justify-content:flex-end}.setas button{width:52px;height:52px;border-radius:50%;border:1px solid #efe9de66;background:none;font-size:20px}.setas button:hover{background:var(--ouro);color:var(--tinta)}
 .docentes{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1*max(20px,(100vw - 1280px)/2));padding-bottom:18px;scrollbar-color:#cda46f66 transparent}
@@ -140,6 +152,8 @@ textarea{width:100%;min-height:150px;padding:16px;border:1px solid #14202b59;bor
 .prox{grid-template-columns:190px minmax(0,1fr) auto;padding-right:30px;gap:0 30px}.prox .data{grid-column:2;font-size:62px;padding-top:26px}.prox .txt{grid-column:2;padding:12px 0 26px}.prox .retrato{grid-row:1/3}.prox .bt{grid-column:3;grid-row:1/3}
 .trilhas{grid-template-columns:repeat(6,minmax(0,1fr))}.trilhas button{grid-column:span 2;min-height:250px}.trilhas button:nth-child(n+4){grid-column:span 3;min-height:200px}
 .disc{grid-template-columns:86px minmax(0,1fr) auto}.disc .pares{grid-column:2/-1;grid-row:2}.em-corpo{grid-template-columns:minmax(0,1fr) 290px;gap:40px}.em-topo{grid-template-columns:minmax(0,1fr) 290px;gap:40px}.numeros{grid-template-columns:repeat(4,minmax(0,1fr))}.numeros .d{grid-column:span 2;border-top:1px solid #14202b40}.numeros .d:nth-child(5){border-left:0;padding-left:0}}
+@media(max-width:1000px){.especiais{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.especiais{gap:12px}.especiais div{padding:16px 14px 18px}.especiais h3,.especiais .surpresa h3{font-size:19px}.especiais span,.especiais q{font-size:15px}.especiais .surpresa{min-height:270px}.surpresa i{font-size:120px}.especiais .surpresa div{padding:0 18px 26px}}
 @media(max-width:860px){.cab,.chamada,.em-corpo,.em-topo,.passos{grid-template-columns:minmax(0,1fr)}.cab{gap:14px}.setas{justify-content:flex-start}.ficha{position:static;margin:0}.em-topo img{height:300px}.em-topo>div{padding-bottom:0}.em-topo{gap:30px}.pagina{padding-top:140px}.rodape{grid-template-columns:minmax(0,1fr);gap:26px}.rodape img{width:130px;height:auto}
 .foto{background:linear-gradient(0deg,#070b12f7 12%,#070b1299 60%,#070b1255),url(assets/fotos/abertura.jpg) 78% 38%/cover}.abre{align-items:flex-end}
 .jornada{grid-template-columns:minmax(0,1fr)}.jornada li{min-height:0;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:20px;padding:12px 18px}.jornada b{width:74px;font-size:44px}.leque{height:300px}

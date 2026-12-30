@@ -1,10 +1,15 @@
 {
- "padrao": "turma-1",
- "turmas": [
-  {
-   "id": "turma-1",
-   "nome": "Turma 1",
-   "publicada": true
-  }
- ]
+  "padrao": "turma-1",
+  "turmas": [
+    {
+      "id": "turma-1",
+      "nome": "Turma 1",
+      "publicada": true
+    },
+    {
+      "id": "turma-2",
+      "nome": "Turma 2",
+      "publicada": false
+    }
+  ]
 }
