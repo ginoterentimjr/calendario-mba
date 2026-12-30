@@ -76,7 +76,7 @@ $('#filtros').innerHTML = trilhas.map(t => { const g = disciplinas.filter(d => d
 const filtradas = () => { const q = semAcento($('#busca').value.trim());
   return disciplinas.filter(d => (trilhaSel < 0 || d.trilha === trilhaSel) && (!q || semAcento(`${d.nome} ${nomeTrilha(d)} ${d.docente}`).includes(q))); };
 /* Pionira: a disciplina já liberada abre a própria trilha; as próximas convidam a explorar */
-const CONVITE = 'Acesse a Pionira para explorar gratuitamente o conteúdo do MBA!';
+const CONVITE = 'Acesse a Pionira e conheça gratuitamente a plataforma do MBA!';
 const liberada = d => { const x = data(d.gravada) || data(d.aoVivo); return !!(x && x <= hoje && (d.pionira || cal.pionira)); };
 const pionira = (d, grande) => { const ok = liberada(d), u = ok ? d.pionira || cal.pionira : 'https://pionira.tec.br/', rot = ok ? (grande ? 'Abrir a trilha na Pionira' : 'Abrir na Pionira') : (grande ? CONVITE : 'Explorar a Pionira');
   return `<a class="pio ${ok ? 'aberta' : ''} ${grande ? 'grande' : ''}" href="${e(u)}" target="_blank" rel="noopener" title="${ok ? `Abrir a trilha de ${e(d.nome)} na Pionira` : CONVITE}"><img src="assets/marca/pionira.png" alt="" width="34" height="34"><span>${rot}</span></a>`; };
@@ -136,6 +136,9 @@ if (esp.length) { const segredo = esp.every(x => x.situacao === 'surpresa');
   const ir = n => { i = (n + f.length) % f.length; marcar(); t.scrollTo({left: f[i].offsetLeft - f[0].offsetLeft, behavior: calmo ? 'auto' : 'smooth'}); };
   const parar = p => { parado = p; b.textContent = p ? 'Continuar' : 'Pausar'; b.setAttribute('aria-pressed', p); };
   document.querySelectorAll('[data-dep]').forEach(x => x.addEventListener('click', () => { const p = +x.dataset.dep; if (!p) return parar(!parado); parar(true); ir(i + p); }));
+  const dv = document.querySelector('#dep-video'), v = dv.querySelector('video');
+  document.querySelectorAll('[data-video]').forEach(x => x.addEventListener('click', () => { parar(true); v.src = x.dataset.video; dv.showModal(); v.play().catch(() => {}); }));
+  dv.addEventListener('click', ev => { if (ev.target === dv || ev.target.closest('[data-fechar-video]')) dv.close(); }); dv.addEventListener('close', () => { v.pause(); v.removeAttribute('src'); v.load(); });
   let espera; t.addEventListener('scroll', () => { clearTimeout(espera); espera = setTimeout(() => { if (t.scrollLeft + t.clientWidth >= t.scrollWidth - 4 && i >= f.length - 2) return; const x = t.scrollLeft + f[0].offsetLeft; i = f.reduce((m, y, k) => Math.abs(y.offsetLeft - x) < Math.abs(f[m].offsetLeft - x) ? k : m, 0); marcar(); }, 140); });
   t.addEventListener('pointerdown', () => parar(true)); t.addEventListener('keydown', () => parar(true));
   t.addEventListener('mouseenter', () => sobre = true); t.addEventListener('mouseleave', () => sobre = false);
