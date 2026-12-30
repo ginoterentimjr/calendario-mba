@@ -11,3 +11,8 @@ Site público (`index.html`) e painel administrativo (`admin/`).
 
 As datas da Turma 1 estão protegidas (`info.datasProtegidas`). Não alterar sem autorização do Gino.
 - `api/public/*.json`: consulta no formato da API antiga do Manus (área do aluno e Pionira). O painel regrava estes arquivos a cada alteração da Turma 1.
+
+
+## Ao mudar estilo ou script
+
+Aumente juntos: `VERSAO` e os `?v=` em `index.html`, e `versao` em `turmas/indice.json`. É isso que faz o navegador de quem já visitou trocar a página antiga pela nova.

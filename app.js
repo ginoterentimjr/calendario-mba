@@ -9,6 +9,12 @@ const ler = async u => { const r = await fetch(u, {cache: 'no-cache'}); if (!r.o
 let indice, cal, fundos;
 try {
   indice = await ler('turmas/indice.json');
+  /* o navegador pode guardar uma página antiga por alguns minutos: se houver versão mais nova, abre a nova */
+  const url = new URL(location.href), v = +url.searchParams.get('v') || 0;
+  if (indice.versao > (window.VERSAO || 0) && v !== indice.versao) { url.searchParams.set('v', indice.versao); location.replace(url); return; }
+  if (v) { url.searchParams.delete('v'); history.replaceState(null, '', url); }
+  /* uma vez por versão, troca as cópias antigas guardadas dos endereços de cada turma */
+  try { if (localStorage.getItem('mba-versao') !== String(window.VERSAO)) Promise.all([location.pathname, ...indice.turmas.map(t => '?turma=' + encodeURIComponent(t.id))].map(u => fetch(u, {cache: 'reload'}))).then(() => localStorage.setItem('mba-versao', window.VERSAO)).catch(() => {}); } catch {}
   const pub = indice.turmas.filter(t => t.publicada), pedida = new URLSearchParams(location.search).get('turma');
   let lembrada; try { lembrada = localStorage.getItem('mba-turma'); } catch {}
   const t = indice.turmas.find(t => t.id === pedida) || pub.find(t => t.id === lembrada) || pub.find(t => t.id === indice.padrao) || pub[0];
@@ -16,12 +22,13 @@ try {
   if (pub.length > 1 || !t.publicada) {
     /* situação pela data de hoje: em andamento, por começar ou concluída */
     const h = new Date(), hj = new Date(h.getFullYear(), h.getMonth(), h.getDate()), sit = x => { const i = MBA.data(x.inicio), f = MBA.data(x.termino); return !i ? ['', ''] : hj < i ? ['nova', `Começa em ${x.inicio}`] : f && hj > f ? ['fim', 'Concluída'] : ['viva', 'Em andamento']; };
-    const l = [...pub, ...(t.publicada ? [] : [t])], bot = (x, extra) => `<a class="${sit(x)[0]}" href="?turma=${encodeURIComponent(x.id)}" data-turma="${MBA.e(x.id)}" ${x.id === t.id ? 'aria-current="true"' : ''}><strong>${MBA.e(x.nome)}${x.publicada ? '' : ' (rascunho)'}</strong>${extra && sit(x)[1] ? `<span>${sit(x)[1]}</span>` : ''}</a>`;
+    const l = [...pub, ...(t.publicada ? [] : [t])], bot = (x, extra) => `<a class="${sit(x)[0]}" href="?turma=${encodeURIComponent(x.id)}&v=${window.VERSAO}" data-turma="${MBA.e(x.id)}" ${x.id === t.id ? 'aria-current="true"' : ''}><strong>${MBA.e(x.nome)}${x.publicada ? '' : ' (rascunho)'}</strong>${extra && sit(x)[1] ? `<span>${sit(x)[1]}</span>` : ''}</a>`;
     document.querySelector('#turmas').innerHTML = `<canvas aria-hidden="true"></canvas><div role="group" aria-label="Escolha a sua turma">${l.map(x => bot(x, true)).join('')}</div>`;
     document.querySelector('#troca').innerHTML = `<span>Você está vendo</span>${l.map(x => bot(x)).join('')}`;
+    try { sessionStorage.setItem('mba-botoes', document.querySelector('#turmas').innerHTML); } catch {}
     poeira(document.querySelector('#turmas'));
     /* a troca mantém a seção ou a ementa aberta, e a escolha fica lembrada neste aparelho */
-    document.addEventListener('click', ev => { const a = ev.target.closest('[data-turma]'); if (!a) return; try { localStorage.setItem('mba-turma', a.dataset.turma); } catch {} if (location.hash) a.href = '?turma=' + encodeURIComponent(a.dataset.turma) + location.hash; });
+    document.addEventListener('click', ev => { const a = ev.target.closest('[data-turma]'); if (!a) return; try { localStorage.setItem('mba-turma', a.dataset.turma); } catch {} if (location.hash) a.href = '?turma=' + encodeURIComponent(a.dataset.turma) + '&v=' + window.VERSAO + location.hash; });
   }
 } catch (x) { document.querySelector('#falha').hidden = false; document.querySelectorAll('[data-vista]').forEach(v => v.hidden = true); return; }
 const {trilhas, info, jornada, disciplinas} = cal, {e, MES, data, semAcento, ementaHTML, temEmenta} = MBA;

@@ -9,8 +9,8 @@
 <link rel="icon" href="assets/marca/mba.png">
 <link rel="preload" href="assets/fontes/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fotos/abertura.jpg" as="image">
-<link rel="stylesheet" href="estilo.css?v=8">
-<script>if (/[?&]turma=/.test(location.search)) document.documentElement.classList.add('trocou')</script>
+<link rel="stylesheet" href="estilo.css?v=9">
+<script>window.VERSAO = 11; if (/[?&]turma=/.test(location.search)) document.documentElement.classList.add('trocou')</script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
@@ -37,6 +37,8 @@
     <div class="foto" aria-hidden="true"></div>
     <div class="abre-texto">
       <div id="turmas" class="turmas"></div>
+      <script>/* mostra os botões na hora, sem piscar, enquanto o calendário carrega */
+      try { const c = document.querySelector('#turmas'), t = new URLSearchParams(location.search).get('turma'); c.innerHTML = sessionStorage.getItem('mba-botoes') || ''; if (t) c.querySelectorAll('a').forEach(a => a.toggleAttribute('aria-current', a.dataset.turma === t)); } catch {}</script>
       <h1>Cada aula, cada data, uma jornada de <em>valor.</em></h1>
       <p>Calendário oficial do MBA em Gestão Estratégica de Valor, com docentes, ementas e prazos de cada disciplina.</p>
       <p class="acoes"><a class="bt ouro" href="#disciplinas" data-rolar="disciplinas">Ver as disciplinas</a>
@@ -127,6 +129,6 @@
 <dialog id="detalhe" aria-labelledby="detalhe-nome"></dialog>
 <dialog id="ampliada" aria-label="Fundo ampliado"></dialog>
 <script src="nucleo.js?v=4"></script>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
