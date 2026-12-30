@@ -4,9 +4,16 @@ let indice, cal, fundos;
 try {
   indice = await ler('turmas/indice.json');
   const pub = indice.turmas.filter(t => t.publicada), pedida = new URLSearchParams(location.search).get('turma');
-  const t = indice.turmas.find(t => t.id === pedida) || pub.find(t => t.id === indice.padrao) || pub[0];
+  let lembrada; try { lembrada = localStorage.getItem('mba-turma'); } catch {}
+  const t = indice.turmas.find(t => t.id === pedida) || pub.find(t => t.id === lembrada) || pub.find(t => t.id === indice.padrao) || pub[0];
   [cal, fundos] = await Promise.all([ler(`turmas/${t.id}/calendario.json`), ler('fundos-zoom/indice.json')]);
-  if (pub.length > 1 || !t.publicada) document.querySelector('#turmas').innerHTML = [...pub, ...(t.publicada ? [] : [t])].map(x => `<a href="?turma=${encodeURIComponent(x.id)}" ${x.id === t.id ? 'aria-current="page"' : ''}>${MBA.e(x.nome)}${x.publicada ? '' : ' (rascunho)'}</a>`).join('');
+  if (pub.length > 1 || !t.publicada) {
+    const l = [...pub, ...(t.publicada ? [] : [t])], bot = (x, extra) => `<a href="?turma=${encodeURIComponent(x.id)}" data-turma="${MBA.e(x.id)}" ${x.id === t.id ? 'aria-current="true"' : ''}><strong>${MBA.e(x.nome)}${x.publicada ? '' : ' (rascunho)'}</strong>${extra && x.periodo ? `<span>${MBA.e(x.periodo)}</span>` : ''}</a>`;
+    document.querySelector('#turmas').innerHTML = `<p id="turmas-rot">Escolha a sua turma</p><div role="group" aria-labelledby="turmas-rot">${l.map(x => bot(x, true)).join('')}</div>`;
+    document.querySelector('#troca').innerHTML = `<span>Você está vendo</span>${l.map(x => bot(x)).join('')}`;
+    /* a troca mantém a seção ou a ementa aberta, e a escolha fica lembrada neste aparelho */
+    document.addEventListener('click', ev => { const a = ev.target.closest('[data-turma]'); if (!a) return; try { localStorage.setItem('mba-turma', a.dataset.turma); } catch {} if (location.hash) a.href = '?turma=' + encodeURIComponent(a.dataset.turma) + location.hash; });
+  }
 } catch (x) { document.querySelector('#falha').hidden = false; document.querySelectorAll('[data-vista]').forEach(v => v.hidden = true); return; }
 const {trilhas, info, jornada, disciplinas} = cal, {e, MES, data, semAcento, ementaHTML, temEmenta} = MBA;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -37,6 +44,7 @@ if (proxima) {
 const semDia = s => (s || '').split(', ')[1] || s || 'A definir';
 $('#numeros').innerHTML = [['Disciplinas', info.totalDisciplinas], ['Carga horária', info.totalHoras + 'h'], ['Duração', String(info.duracao || '').replace(/^(\d+) (.*)$/, '$1<small>$2</small>')], ['Trilhas', trilhas.length], ['Início', semDia(info.inicio), 'd'], ['Término', semDia(info.termino), 'd']]
   .map(([a, b, k]) => `<div class="${k || ''}"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+$('#qual-turma').textContent = $('#turmas').childElementCount ? cal.nome : '';
 const pausas = info.pausas || (info.recesso?.inicio ? [{nome: 'Recesso', ...info.recesso}] : []);
 $('#avisos').innerHTML = pausas.map(p => `<p><strong>${e(p.nome)}:</strong> ${p.inicio} a ${p.fim}. Não haverá aulas neste período.</p>`).join('') +
   (info.avisos || []).map(a => `<p><strong>${e(a.titulo)}:</strong> ${e(a.texto)}</p>`).join('') +
@@ -198,9 +206,10 @@ const rota = () => { const h = location.hash.slice(1), m = /^ementa-(\d+)$/.exec
   $$('#links a:not(.bt)').forEach(a => a.hash === '#' + (d ? 'calendario' : h || 'calendario') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   $('#links').classList.remove('on'); $('#menu').setAttribute('aria-expanded', false);
   if (['jornada', 'docentes', 'disciplinas', 'especiais'].includes(h)) $(h === 'disciplinas' ? '#disciplinas' : '#sec-' + h).scrollIntoView(); else if (h !== 'conteudo' && atual !== undefined) scrollTo({top: 0, behavior: 'instant'});
-  atual = v; claro(); };
+  atual = v; claro(); troca(); };
 const claro = () => { const v = $('[data-vista]:not([hidden])'), c = v?.querySelector('section,header'); $('.barra').classList.toggle('clara', !!c && c.getBoundingClientRect().bottom < 110 || (v?.dataset.vista === 'fundos-zoom' && scrollY > 60)); };
-addEventListener('scroll', claro, {passive: true});
+const troca = () => { const v = $('[data-vista]:not([hidden])')?.dataset.vista, topo = $('#turmas').getBoundingClientRect(); $('#troca').hidden = !$('#troca').childElementCount || !(v === 'ementa' || (v === 'calendario' && topo.bottom < 90)); };
+addEventListener('scroll', () => { claro(); troca(); }, {passive: true});
 addEventListener('hashchange', rota); rota();
 $('#menu').addEventListener('click', () => { const on = $('#links').classList.toggle('on'); $('#menu').setAttribute('aria-expanded', on); });
 })();

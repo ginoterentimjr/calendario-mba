@@ -4,12 +4,14 @@
     {
       "id": "turma-1",
       "nome": "Turma 1",
-      "publicada": true
+      "publicada": true,
+      "periodo": "abr 2026 a out 2027"
     },
     {
       "id": "turma-2",
       "nome": "Turma 2",
-      "publicada": true
+      "publicada": true,
+      "periodo": "mar 2027 a out 2028"
     }
   ]
 }

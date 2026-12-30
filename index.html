@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/marca/mba.png">
 <link rel="preload" href="assets/fontes/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fotos/abertura.jpg" as="image">
-<link rel="stylesheet" href="estilo.css?v=6">
+<link rel="stylesheet" href="estilo.css?v=7">
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
@@ -55,7 +55,7 @@
   </section>
 
   <section class="faixa creme" id="disciplinas">
-    <div class="cab"><h2>Disciplinas e <em>datas</em></h2><div id="avisos" class="avisos"></div></div>
+    <div class="cab"><h2>Disciplinas e <em>datas</em><small id="qual-turma"></small></h2><div id="avisos" class="avisos"></div></div>
     <div class="ferramentas">
       <label class="busca"><span class="so-leitor">Buscar disciplina, trilha ou docente</span><input id="busca" type="search" placeholder="Buscar disciplina, trilha ou docente" autocomplete="off"></label>
       <div class="modo" role="group" aria-label="Forma de exibição"><button id="modo-lista" aria-pressed="true">Lista</button><button id="modo-mes" aria-pressed="false">Mês</button></div>
@@ -122,9 +122,10 @@
     <li><a href="admin/">Administração</a></li>
   </ul>
 </footer>
+<nav class="troca nao-imprime" id="troca" aria-label="Trocar de turma" hidden></nav>
 <dialog id="detalhe" aria-labelledby="detalhe-nome"></dialog>
 <dialog id="ampliada" aria-label="Fundo ampliado"></dialog>
 <script src="nucleo.js?v=4"></script>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
