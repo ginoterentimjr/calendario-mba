@@ -5,13 +5,15 @@
       "id": "turma-1",
       "nome": "Turma 1",
       "publicada": true,
-      "periodo": "abr 2026 a out 2027"
+      "inicio": "22/04/2026",
+      "termino": "21/10/2027"
     },
     {
       "id": "turma-2",
       "nome": "Turma 2",
       "publicada": true,
-      "periodo": "mar 2027 a out 2028"
+      "inicio": "08/03/2027",
+      "termino": "01/10/2028"
     }
   ]
 }

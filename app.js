@@ -1,4 +1,10 @@
 (async () => {
+/* poeira luminosa em volta dos botões de turma: verde para a que está em andamento, dourada para a que vai começar */
+const poeira = cx => { if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; const cv = cx.querySelector('canvas'), c = cv.getContext('2d'), M = 34, CORES = {viva: ['#5fd0c0', '#c9f2e6'], nova: ['#f4d4a2', '#ffb45e']}; let ps = [], az = [], vendo = false, id = 0, ant = 0;
+  const medir = () => { const r = cx.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2); cv.width = (r.width + 2 * M) * k; cv.height = (r.height + 2 * M) * k; c.setTransform(k, 0, 0, k, 0, 0); az = [...cx.querySelectorAll('a')].filter(a => CORES[a.className]).map(a => { const q = a.getBoundingClientRect(); return {x: q.left - r.left + M, y: q.top - r.top + M, w: q.width, h: q.height, n: a.className === 'nova' ? 34 : 18, cor: CORES[a.className]}; }); ps = az.flatMap(a => Array.from({length: a.n}, () => nascer({a}, true))); };
+  const nascer = (p, meio) => { const a = p.a, t = Math.random() * 2 * (a.w + a.h); [p.x, p.y] = t < a.w ? [a.x + t, a.y] : t < a.w + a.h ? [a.x + a.w, a.y + t - a.w] : t < 2 * a.w + a.h ? [a.x + t - a.w - a.h, a.y + a.h] : [a.x, a.y + t - 2 * a.w - a.h]; p.vx = (Math.random() - .5) * 9; p.vy = -3 - Math.random() * 11; p.r = .5 + Math.random() * 1.3; p.d = 1.8 + Math.random() * 2.6; p.i = meio ? Math.random() * p.d : 0; p.cor = a.cor[+(Math.random() > .6)]; return p; };
+  const passo = q => { const dt = Math.min((q - ant) / 1000, .05); ant = q; c.clearRect(0, 0, cv.width, cv.height); for (const p of ps) { p.i += dt; if (p.i > p.d) nascer(p); p.x += (p.vx + Math.sin(q / 700 + p.d * 9) * 5) * dt; p.y += p.vy * dt; c.globalAlpha = Math.sin(Math.PI * p.i / p.d) * .9; c.fillStyle = p.cor; c.shadowColor = p.cor; c.shadowBlur = 6; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fill(); } id = vendo ? requestAnimationFrame(passo) : 0; };
+  new ResizeObserver(medir).observe(cx); new IntersectionObserver(([v]) => { vendo = v.isIntersecting; if (vendo && !id) { ant = performance.now(); id = requestAnimationFrame(passo); } }).observe(cx); };
 const ler = async u => { const r = await fetch(u, {cache: 'no-cache'}); if (!r.ok) throw Error(u); return r.json(); };
 let indice, cal, fundos;
 try {
@@ -8,9 +14,12 @@ try {
   const t = indice.turmas.find(t => t.id === pedida) || pub.find(t => t.id === lembrada) || pub.find(t => t.id === indice.padrao) || pub[0];
   [cal, fundos] = await Promise.all([ler(`turmas/${t.id}/calendario.json`), ler('fundos-zoom/indice.json')]);
   if (pub.length > 1 || !t.publicada) {
-    const l = [...pub, ...(t.publicada ? [] : [t])], bot = (x, extra) => `<a href="?turma=${encodeURIComponent(x.id)}" data-turma="${MBA.e(x.id)}" ${x.id === t.id ? 'aria-current="true"' : ''}><strong>${MBA.e(x.nome)}${x.publicada ? '' : ' (rascunho)'}</strong>${extra && x.periodo ? `<span>${MBA.e(x.periodo)}</span>` : ''}</a>`;
-    document.querySelector('#turmas').innerHTML = `<p id="turmas-rot">Escolha a sua turma</p><div role="group" aria-labelledby="turmas-rot">${l.map(x => bot(x, true)).join('')}</div>`;
+    /* situação pela data de hoje: em andamento, por começar ou concluída */
+    const h = new Date(), hj = new Date(h.getFullYear(), h.getMonth(), h.getDate()), sit = x => { const i = MBA.data(x.inicio), f = MBA.data(x.termino); return !i ? ['', ''] : hj < i ? ['nova', `Começa em ${x.inicio}`] : f && hj > f ? ['fim', 'Concluída'] : ['viva', 'Em andamento']; };
+    const l = [...pub, ...(t.publicada ? [] : [t])], bot = (x, extra) => `<a class="${sit(x)[0]}" href="?turma=${encodeURIComponent(x.id)}" data-turma="${MBA.e(x.id)}" ${x.id === t.id ? 'aria-current="true"' : ''}><strong>${MBA.e(x.nome)}${x.publicada ? '' : ' (rascunho)'}</strong>${extra && sit(x)[1] ? `<span>${sit(x)[1]}</span>` : ''}</a>`;
+    document.querySelector('#turmas').innerHTML = `<canvas aria-hidden="true"></canvas><div role="group" aria-label="Escolha a sua turma">${l.map(x => bot(x, true)).join('')}</div>`;
     document.querySelector('#troca').innerHTML = `<span>Você está vendo</span>${l.map(x => bot(x)).join('')}`;
+    poeira(document.querySelector('#turmas'));
     /* a troca mantém a seção ou a ementa aberta, e a escolha fica lembrada neste aparelho */
     document.addEventListener('click', ev => { const a = ev.target.closest('[data-turma]'); if (!a) return; try { localStorage.setItem('mba-turma', a.dataset.turma); } catch {} if (location.hash) a.href = '?turma=' + encodeURIComponent(a.dataset.turma) + location.hash; });
   }
