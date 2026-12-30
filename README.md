@@ -16,3 +16,7 @@ As datas da Turma 1 estão protegidas (`info.datasProtegidas`). Não alterar sem
 ## Ao mudar estilo ou script
 
 Aumente juntos: `VERSAO` e os `?v=` em `index.html`, e `versao` em `turmas/indice.json`. É isso que faz o navegador de quem já visitou trocar a página antiga pela nova.
+
+## Depoimentos
+
+As falas ficam em `index.html`, na seção `sec-depoimentos`. Use só falas literais, com nome e fonte, de alunos que falaram em público ou autorizaram o uso. O sinal (…) marca um corte.

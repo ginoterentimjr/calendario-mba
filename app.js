@@ -129,6 +129,19 @@ if (esp.length) { const segredo = esp.every(x => x.situacao === 'surpresa');
     : `<article class="${x.situacao}"><img src="${e(x.foto)}" alt="${e(x.nome)}" loading="lazy"><div><p>${SIT[x.situacao]}</p><h3>${e(x.nome)}</h3><span>${e(x.apresentacao)}</span>${x.tema ? `<q>${e(x.tema)}</q>` : ''}<b>${e(x.quando)}</b>${x.pionira ? `<a class="pio aberta" href="${e(x.pionira)}" target="_blank" rel="noopener"><img src="assets/marca/pionira.png" alt="" width="34" height="34"><span>Rever na Pionira</span></a>` : ''}</div></article>`).join('');
 } else $('#sec-especiais').hidden = true;
 
+/* ---------- depoimentos ---------- */
+(() => { const t = document.querySelector('#dep-trilho'), f = [...t.children], b = document.querySelector('.dep-setas [data-dep="0"]'), calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let i = 0, vendo = false, sobre = false, parado = calmo;
+  const marcar = () => f.forEach((x, k) => x.classList.toggle('ativo', k === i));
+  const ir = n => { i = (n + f.length) % f.length; marcar(); t.scrollTo({left: f[i].offsetLeft - f[0].offsetLeft, behavior: calmo ? 'auto' : 'smooth'}); };
+  const parar = p => { parado = p; b.textContent = p ? 'Continuar' : 'Pausar'; b.setAttribute('aria-pressed', p); };
+  document.querySelectorAll('[data-dep]').forEach(x => x.addEventListener('click', () => { const p = +x.dataset.dep; if (!p) return parar(!parado); parar(true); ir(i + p); }));
+  let espera; t.addEventListener('scroll', () => { clearTimeout(espera); espera = setTimeout(() => { if (t.scrollLeft + t.clientWidth >= t.scrollWidth - 4 && i >= f.length - 2) return; const x = t.scrollLeft + f[0].offsetLeft; i = f.reduce((m, y, k) => Math.abs(y.offsetLeft - x) < Math.abs(f[m].offsetLeft - x) ? k : m, 0); marcar(); }, 140); });
+  t.addEventListener('pointerdown', () => parar(true)); t.addEventListener('keydown', () => parar(true));
+  t.addEventListener('mouseenter', () => sobre = true); t.addEventListener('mouseleave', () => sobre = false);
+  new IntersectionObserver(([v]) => vendo = v.isIntersecting, {threshold: .4}).observe(t);
+  setInterval(() => { if (vendo && !sobre && !parado && !document.hidden) ir(i + 1); }, 7000); marcar(); })();
+
 /* ---------- docentes ---------- */
 const nomes = d => (d.docente || '').split(/,\s*com participação de\s+|\s+e\s+/).map(x => x.trim()).filter(x => x && x !== 'A informar' && !/a confirmar$/i.test(x));
 const gente = new Map(); for (const d of disciplinas) for (const n of nomes(d)) { if (!gente.has(n)) gente.set(n, {nome: n, foto: disciplinas.find(x => x.foto && (x.docente || '').trim() === n) || disciplinas.find(x => x.foto && nomes(x)[0] === n) || {docente: n}, l: []}); gente.get(n).l.push(d); }
@@ -227,7 +240,7 @@ const rota = () => { const h = location.hash.slice(1), m = /^ementa-(\d+)$/.exec
   document.title = d ? `Ementa: ${d.nome}` : TIT[v];
   $$('#links a:not(.bt)').forEach(a => a.hash === '#' + (d ? 'calendario' : h || 'calendario') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   $('#links').classList.remove('on'); $('#menu').setAttribute('aria-expanded', false);
-  if (['jornada', 'docentes', 'disciplinas', 'especiais'].includes(h)) $(h === 'disciplinas' ? '#disciplinas' : '#sec-' + h).scrollIntoView(); else if (h !== 'conteudo' && atual !== undefined) scrollTo({top: 0, behavior: 'instant'});
+  if (['jornada', 'docentes', 'disciplinas', 'especiais', 'depoimentos'].includes(h)) $(h === 'disciplinas' ? '#disciplinas' : '#sec-' + h).scrollIntoView(); else if (h !== 'conteudo' && atual !== undefined) scrollTo({top: 0, behavior: 'instant'});
   atual = v; claro(); troca(); };
 const claro = () => { const v = $('[data-vista]:not([hidden])'), c = v?.querySelector('section,header'); $('.barra').classList.toggle('clara', !!c && c.getBoundingClientRect().bottom < 110 || (v?.dataset.vista === 'fundos-zoom' && scrollY > 60)); };
 const troca = () => { const v = $('[data-vista]:not([hidden])')?.dataset.vista, topo = $('#turmas').getBoundingClientRect(); $('#troca').hidden = !$('#troca').childElementCount || !(v === 'ementa' || (v === 'calendario' && topo.bottom < 90)); };

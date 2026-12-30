@@ -103,6 +103,17 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .agenda{display:none}
 
 
+/* depoimentos: falas literais de alunos, em carrossel */
+.dep-trilho{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px max(20px,calc((100vw - 1280px)/2)) 10px;scroll-padding-inline:max(20px,calc((100vw - 1280px)/2));margin-inline:calc(-1*max(20px,calc((100vw - 1280px)/2)))}.dep-trilho::-webkit-scrollbar{display:none}
+.dep-trilho figure{flex:0 0 min(760px,86vw);scroll-snap-align:start;margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:44px;min-height:380px;padding:clamp(28px,4vw,52px);border-radius:12px;color:#fffaf0;opacity:.5;transition:opacity .5s}.dep-trilho figure.ativo{opacity:1}
+.dep-r{background:#a8481a}.dep-h{background:#14505a}.dep-m{background:#5f3560}
+.dep-trilho blockquote{margin:0;font:italic 600 clamp(25px,3vw,40px)/1.24 Playfair,"Playfair Display",Georgia,serif;letter-spacing:-.015em;text-wrap:pretty}.dep-trilho blockquote::before{content:"“"}.dep-trilho blockquote::after{content:"”"}
+.dep-trilho figcaption strong{display:block;font-size:20px;font-weight:600}.dep-trilho figcaption span{font-size:16px}
+.dep-pe{display:flex;justify-content:space-between;align-items:center;gap:20px 40px;flex-wrap:wrap;margin-top:26px;font-size:16px}.dep-pe p{margin:0}.dep-pe a{color:inherit;font-weight:600}
+.dep-setas{display:flex;gap:10px}.dep-setas button{min-width:48px;height:48px;padding:0 16px;border:1px solid currentColor;border-radius:6px;background:none;color:inherit;font:600 16px Figtree,system-ui,sans-serif;cursor:pointer}.dep-setas button:hover{background:#14202b;color:#fff}
+@media(max-width:560px){.dep-trilho{gap:12px}.dep-trilho figure{min-height:340px}}
+@media(prefers-reduced-motion:reduce){.dep-setas [data-dep="0"]{display:none}}
+
 /* aulas especiais */
 .noite .cab>p{color:#cfd4d9}
 .especiais{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
