@@ -19,4 +19,4 @@ Aumente juntos: `VERSAO` e os `?v=` em `index.html`, e `versao` em `turmas/indic
 
 ## Depoimentos
 
-As falas ficam em `index.html`, na seção `sec-depoimentos`, e os vídeos em `assets/depoimentos`. Use só falas literais, com nome e fonte, de alunos que falaram em público ou autorizaram o uso. O sinal (…) marca um corte.
+As falas ficam em `index.html`, na seção `sec-depoimentos`, e os vídeos em `assets/depoimentos`. Use só falas literais, com nome e fonte, de alunos que falaram em público ou autorizaram o uso. O sinal (…) marca um corte. Os vídeos `*-autorizado.mp4` são as versões que Samuel, Rúbia e Mirla autorizaram por escrito em 30/12/2026: não troque por outra edição sem novo ok. O vídeo do Helbert é o trecho da live pública.
