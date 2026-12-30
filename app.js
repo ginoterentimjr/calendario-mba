@@ -136,9 +136,11 @@ if (esp.length) { const segredo = esp.every(x => x.situacao === 'surpresa');
   const ir = n => { i = (n + f.length) % f.length; marcar(); t.scrollTo({left: f[i].offsetLeft - f[0].offsetLeft, behavior: calmo ? 'auto' : 'smooth'}); };
   const parar = p => { parado = p; b.textContent = p ? 'Continuar' : 'Pausar'; b.setAttribute('aria-pressed', p); };
   document.querySelectorAll('[data-dep]').forEach(x => x.addEventListener('click', () => { const p = +x.dataset.dep; if (!p) return parar(!parado); parar(true); ir(i + p); }));
-  const dv = document.querySelector('#dep-video'), v = dv.querySelector('video');
-  document.querySelectorAll('[data-video]').forEach(x => x.addEventListener('click', () => { parar(true); v.src = x.dataset.video; dv.showModal(); v.play().catch(() => {}); }));
-  dv.addEventListener('click', ev => { if (ev.target === dv || ev.target.closest('[data-fechar-video]')) dv.close(); }); dv.addEventListener('close', () => { v.pause(); v.removeAttribute('src'); v.load(); });
+  const dv = document.querySelector('#dep-video'), v = dv.querySelector('video'), limpar = () => { v.pause(); v.removeAttribute('src'); v.load(); v.hidden = false; dv.querySelector('iframe')?.remove(); };
+  document.querySelectorAll('[data-video]').forEach(x => x.addEventListener('click', () => { parar(true); limpar(); v.src = x.dataset.video; dv.showModal(); v.play().catch(() => {}); }));
+  /* trechos da live: tocam direto do YouTube, do começo ao fim da fala */
+  document.querySelectorAll('[data-yt]').forEach(x => x.addEventListener('click', () => { parar(true); limpar(); const [ini, fim] = x.dataset.yt.split('-'), q = document.createElement('iframe'); q.src = `https://www.youtube-nocookie.com/embed/YQS3Y0IxwFU?autoplay=1&rel=0&start=${ini}&end=${fim}`; q.title = x.getAttribute('aria-label'); q.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; q.allowFullscreen = true; q.referrerPolicy = 'strict-origin-when-cross-origin'; v.hidden = true; dv.append(q); dv.showModal(); }));
+  dv.addEventListener('click', ev => { if (ev.target === dv || ev.target.closest('[data-fechar-video]')) dv.close(); }); dv.addEventListener('close', () => { if (!dv.open) limpar(); });
   let espera; t.addEventListener('scroll', () => { clearTimeout(espera); espera = setTimeout(() => { if (t.scrollLeft + t.clientWidth >= t.scrollWidth - 4 && i >= f.length - 2) return; const x = t.scrollLeft + f[0].offsetLeft; i = f.reduce((m, y, k) => Math.abs(y.offsetLeft - x) < Math.abs(f[m].offsetLeft - x) ? k : m, 0); marcar(); }, 140); });
   t.addEventListener('pointerdown', () => parar(true)); t.addEventListener('keydown', () => parar(true));
   t.addEventListener('mouseenter', () => sobre = true); t.addEventListener('mouseleave', () => sobre = false);
