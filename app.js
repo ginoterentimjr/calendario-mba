@@ -90,7 +90,7 @@ $('#agenda-toda').addEventListener('click', () => baixarIcs(disciplinas, 'mba-ca
 
 /* ---------- docentes ---------- */
 const nomes = d => (d.docente || '').split(/,\s*com participação de\s+|\s+e\s+/).map(x => x.trim()).filter(x => x && x !== 'A informar');
-const gente = new Map(); for (const d of disciplinas) for (const n of nomes(d)) { if (!gente.has(n)) gente.set(n, {nome: n, foto: disciplinas.find(x => x.foto && (x.docente || '').trim() === n) || {docente: n}, l: []}); gente.get(n).l.push(d); }
+const gente = new Map(); for (const d of disciplinas) for (const n of nomes(d)) { if (!gente.has(n)) gente.set(n, {nome: n, foto: disciplinas.find(x => x.foto && (x.docente || '').trim() === n) || disciplinas.find(x => x.foto && nomes(x)[0] === n) || {docente: n}, l: []}); gente.get(n).l.push(d); }
 $('#docentes').innerHTML = [...gente.values()].map(g => `<article>${foto(g.foto)}<div><h3>${e(g.nome)}</h3>${g.l.map(d => `<button data-abrir="${d.id}">${e(d.nome)}</button>`).join('')}</div></article>`).join('');
 $$('[data-passo]').forEach(b => b.addEventListener('click', () => $('#docentes').scrollBy({left: b.dataset.passo * 636, behavior: 'smooth'})));
 
