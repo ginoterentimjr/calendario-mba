@@ -9,7 +9,7 @@
     {
       "id": "turma-2",
       "nome": "Turma 2",
-      "publicada": false
+      "publicada": true
     }
   ]
 }

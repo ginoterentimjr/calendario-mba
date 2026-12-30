@@ -93,6 +93,7 @@ $('#agenda-toda').addEventListener('click', () => baixarIcs(disciplinas, 'mba-ca
 /* ---------- aulas especiais: quem vem, quem já veio e os nomes ainda em segredo ---------- */
 const esp = cal.especiais || [], SIT = {proxima: 'Próxima aula especial', confirmada: 'Presença confirmada', realizada: 'Aula realizada'};
 if (esp.length) { const segredo = esp.every(x => x.situacao === 'surpresa');
+  $('#especiais').classList.toggle('segredo', segredo);
   $('#esp-titulo').innerHTML = segredo ? 'Grandes nomes, <em>ainda em segredo</em>' : 'Aulas especiais com <em>grandes nomes</em>';
   $('#esp-texto').textContent = segredo ? 'Convidados especiais vão se juntar à jornada desta turma. Cada cartão guarda um nome, que será revelado no momento certo.' : 'Autores e pensadores que são referência no mundo conversam ao vivo com a turma.';
   $('#especiais').innerHTML = esp.map(x => x.situacao === 'surpresa' ? `<article class="surpresa"><i aria-hidden="true">?</i><div><p>Convidado especial</p><h3>A revelar</h3></div></article>`

@@ -135,10 +135,33 @@
    "docente": "Gino Terentim",
    "linkedin": "https://www.linkedin.com/in/ginoterentim/",
    "foto": "assets/docentes/gino-terentim.jpg",
-   "status": "pendente",
-   "pdf": null,
+   "status": "aprovada",
+   "pdf": "ementas/turma-2/00-aula-magna.pdf",
    "original": null,
-   "ementa": null
+   "ementa": {
+    "resumo": "A Aula Magna de Abertura do MBA em Gestão Estratégica de Valor será conduzida por Gino Terentim, profissional com ampla experiência em gestão estratégica, gestão de projetos e educação executiva. A aula abordará as informações gerais do curso, seus objetivos, público-alvo, diferenciais e a estrutura curricular, incluindo a metodologia de jornada de valor por disciplina. Gino Terentim é reconhecido por sua abordagem inovadora que integra teoria e prática, sendo autor de livros e artigos na área de gestão e mantendo contato com referências globais.",
+    "objetivoGeral": "Apresentar o curso MBA em Gestão Estratégica de Valor e suas principais abordagens.",
+    "objetivosEspecificos": [
+     "Introduzir o conceito multidimensional de valor nas organizações.",
+     "Detalhar a estrutura do curso, incluindo trilhas e disciplinas.",
+     "Inspirar os participantes sobre a importância da gestão estratégica de valor no contexto atual."
+    ],
+    "conteudoProgramatico": [
+     "Informações do Curso - MBA em Gestão Estratégica de Valor",
+     "Descrição do Curso e seus objetivos principais",
+     "Público-Alvo do MBA",
+     "Diferenciais do MBA no Mercado",
+     "Estrutura Curricular e Grade de Disciplinas",
+     "Estrutura da Jornada de Valor por disciplina",
+     "Apresentação da Aula Magna e do condutor Gino Terentim"
+    ],
+    "metodologia": "Apresentação expositiva com interação e discussão sobre os temas abordados.",
+    "avaliacao": "Não aplicável para Aula Magna.",
+    "bibliografia": [
+     "Não aplicável para Aula Magna, mas pode incluir referências gerais sobre gestão estratégica de valor."
+    ],
+    "cargaHoraria": "3 horas"
+   }
   },
   {
    "id": 25,
@@ -2187,9 +2210,6 @@
   }
  ],
  "especiais": [
-  {
-   "situacao": "surpresa"
-  },
   {
    "situacao": "surpresa"
   },
