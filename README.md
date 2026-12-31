@@ -9,7 +9,7 @@ Site público (`index.html`) e painel administrativo (`admin/`).
 - `admin/leitor.js`: lê PDF, DOCX e PPTX e distribui o texto nos campos, sem acrescentar conteúdo.
 - `fundos-zoom/`: fundos e respectivo índice.
 
-As datas da Turma 1 estão protegidas (`info.datasProtegidas`). Não alterar sem autorização do Gino.
+As datas da Turma 1 estão protegidas (`info.datasProtegidas`). Não alterar sem autorização do Gino. Em 30/12/2026, por ordem dele, Valor Agregado e Fluxo de Valor trocaram de data, e Cadeia de Valor e Valor Agregado mudaram de docente.
 - `api/public/*.json`: consulta no formato da API antiga do Manus (área do aluno e Pionira). O painel regrava estes arquivos a cada alteração da Turma 1.
 
 
