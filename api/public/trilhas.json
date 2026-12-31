@@ -1231,9 +1231,9 @@
      "isFeriado": false,
      "observacao": null,
      "docente": {
-      "nome": "Luciana Oliveira",
+      "nome": "Gino Terentim",
       "temFoto": true,
-      "linkedin": "https://www.linkedin.com/in/luciana-freitas-enei-oliveira-58062196/"
+      "linkedin": "https://www.linkedin.com/in/ginoterentim/"
      },
      "ementa": {
       "status": "aprovada",
@@ -1245,7 +1245,7 @@
       "conteudoEstruturado": {
        "disciplina": "Cadeia de Valor",
        "trilha": "Projetos e Governança de Valor",
-       "docente": "Luciana Oliveira",
+       "docente": "Gino Terentim",
        "resumo": "A disciplina Cadeia de Valor estuda a cadeia de valor como instrumento central para análise estratégica e criação de vantagem competitiva. Aborda fundamentos teóricos, atividades primárias e de apoio, integração com posicionamento competitivo, e o impacto da digitalização e cadeias globais. O objetivo é capacitar os participantes a utilizar a cadeia de valor para decisões estratégicas, inovação e captura de valor.",
        "objetivoGeral": "Analisar criticamente a cadeia de valor como ferramenta estratégica para compreender como as organizações criam, entregam e capturam valor, articulando atividades internas, relações interorganizacionais e desempenho competitivo.",
        "objetivosEspecificos": [
@@ -1299,9 +1299,9 @@
      }
     },
     {
-     "id": 20,
+     "id": 23,
      "numero": 19,
-     "nome": "Fluxo de Valor",
+     "nome": "Valor Agregado",
      "trilhaId": 3,
      "trilhaNome": "Projetos e Governança de Valor",
      "descricao": null,
@@ -1316,59 +1316,51 @@
      "isFeriado": false,
      "observacao": null,
      "docente": {
-      "nome": "Thiago Lima",
+      "nome": "Victor Rascop",
       "temFoto": true,
-      "linkedin": "https://www.linkedin.com/in/thiago-lima-8b69012a/"
+      "linkedin": null
      },
      "ementa": {
       "status": "aprovada",
-      "nomeArquivo": "20-fluxo-de-valor.docx",
+      "nomeArquivo": "23-valor-agregado.pdf",
       "tipoArquivo": null,
       "uploadPor": null,
       "uploadData": null,
       "observacao": null,
       "conteudoEstruturado": {
-       "disciplina": "Fluxo de Valor",
+       "disciplina": "Valor Agregado",
        "trilha": "Projetos e Governança de Valor",
-       "docente": "Thiago Lima",
-       "resumo": "Esta disciplina aborda o fluxo de valor como um pilar estratégico para a criação e entrega de valor nas organizações. Explora o Lean Thinking, o Mapeamento do Fluxo de Valor (VSM) e a eliminação de desperdícios em diversos contextos, como manufatura, serviços, gestão de projetos e inovação. O objetivo é capacitar os alunos a otimizar processos e impulsionar a competitividade por meio de práticas lean.",
-       "objetivoGeral": "Compreender o fluxo de valor como mecanismo central de criação, entrega e captura de valor nas organizações, aplicando fundamentos do Lean Thinking para diagnosticar, otimizar e transformar processos em diversos contextos, incluindo manufatura, serviços, projetos e inovação.",
+       "docente": "Victor Rascop",
+       "resumo": "A disciplina aborda o Gerenciamento do Valor Agregado (EVM), integrando escopo, prazo e custo para antecipar desvios e projetar resultados em projetos. Os alunos aprendem a calcular índices de desempenho, utilizar métodos de estimativa e adaptar a técnica a cenários ágeis e tradicionais.",
+       "objetivoGeral": "Aplicar o Gerenciamento do Valor Agregado para medir o desempenho de projetos, projetar custo e prazo finais e recomendar decisões, relacionando a eficiência da execução aos benefícios e ao valor esperados pela organização.",
        "objetivosEspecificos": [
-        "compreender o fluxo de valor como processo estratégico de criação e entrega de valor ao cliente",
-        "aplicar o Mapeamento do Fluxo de Valor (VSM) para diagnosticar e redesenhar processos",
-        "identificar e eliminar desperdícios em operações de manufatura e serviços",
-        "implementar sistemas de fluxo contínuo e produção puxada orientados pela demanda real",
-        "aplicar os princípios lean à gestão de projetos, gerenciando o fluxo de trabalho com ferramentas visuais e reduzindo desperdícios no pipeline",
-        "mapear e otimizar o fluxo de valor no processo de inovação, reduzindo o time-to-market e eliminando desperdícios no funil de desenvolvimento",
-        "avaliar o impacto das iniciativas de melhoria operacional sobre a competitividade e a sustentabilidade do valor criado"
+        "Distinguir valor planejado, valor agregado e custo real, e explicar por que o gasto, isoladamente, não informa o avanço de um projeto.",
+        "Estruturar a linha de base integrada de escopo, prazo e custo e escolher regras de medição adequadas a cada tipo de entrega.",
+        "Calcular e interpretar variações e índices de desempenho de custo e de prazo.",
+        "Projetar o custo e o prazo finais, com a escolha justificada do método de estimativa.",
+        "Adaptar a técnica a projetos ágeis e híbridos e ao acompanhamento de programas, portfólios e operações.",
+        "Relacionar valor agregado, benefícios e valor percebido, reconhecendo o que a técnica mede e o que exige outros indicadores."
        ],
        "conteudoProgramatico": [
-        "Estudo aprofundado do fluxo de valor como mecanismo central de criação, entrega e captura de valor nas organizações.",
-        "Fundamentos conceituais do pensamento enxuto (Lean Thinking) e sua relação com eficiência operacional e vantagem competitiva.",
-        "Mapeamento do Fluxo de Valor (VSM) como instrumento de diagnóstico e transformação de processos.",
-        "Identificação e eliminação de desperdícios (muda, mura, muri).",
-        "Fluxo contínuo, sistemas puxados e nivelamento da produção.",
-        "Fluxo de valor em projetos e gestão do pipeline de trabalho.",
-        "Fluxo de valor no processo de inovação: desenvolvimento de produtos, redução do time-to-market e Lean Startup.",
-        "Gestão visual, indicadores de desempenho e melhoria contínua (kaizen).",
-        "Desafios da transformação lean em organizações complexas e ambientes de rápida mudança.",
-        "Abordagem / Framework: Lean Thinking",
-        "Abordagem / Framework: Value Stream Mapping (VSM)",
-        "Abordagem / Framework: Sistema Toyota de Produção (TPS)",
-        "Abordagem / Framework: Fluxo de Valor em Projetos (Lean Project Management)",
-        "Abordagem / Framework: Fluxo de Valor em Inovação"
+        "Fundamentos: valor planejado (VP), valor agregado (VA) e custo real (CR); distinção entre valor agregado, valor adicionado e valor econômico agregado (EVA)",
+        "Linha de base de medição de desempenho: escopo, cronograma, orçamento e regras de medição do avanço",
+        "Análise de desempenho: variações de custo e de prazo, índices de desempenho (IDC e IDP) e leitura gerencial da curva S",
+        "Projeções: estimativa no término (ENT), estimativa para terminar (EPT), índice de desempenho para o término (IDPT) e prazo agregado (Earned Schedule)",
+        "Valor agregado em projetos ágeis e híbridos, programas, portfólios e operações",
+        "Da eficiência ao valor: limites da técnica, realização de benefícios e decisão de continuar, corrigir ou encerrar"
        ],
-       "metodologia": "A disciplina aborda temas como Lean Thinking, Value Stream Mapping (VSM), Sistema Toyota de Produção (TPS), Fluxo de Valor em Projetos e Fluxo de Valor em Inovação. Inclui também estudos de caso para discussão (Toyota, Embraer, 3M / Startups Lean) para aplicar os conceitos na prática. A metodologia de ensino envolve a exploração desses frameworks, discussões de casos e aplicação de ferramentas.",
-       "avaliacao": "A avaliação é composta por três ou quatro atividades avaliativas de mesmo peso, de acordo com a natureza da disciplina: assistir às aulas, responder ao quiz e realizar atividade individual, atividade em grupo ou ambas. A atividade em grupo pode ser realizada de forma assíncrona.",
+       "metodologia": "Aulas gravadas com conceitos e exemplos (2h), aula ao vivo para prática dos cálculos e discussão das decisões com o professor (3h) e atividades complementares: leitura da apostila e dos materiais (1h30) e resolução de quiz e estudo de caso (3h30).",
+       "avaliacao": "Média aritmética de três componentes de mesmo peso: participação nas aulas gravadas e ao vivo, quiz sobre os conceitos e estudo de caso em que o participante analisa o desempenho de um projeto, projeta custo e prazo finais e recomenda uma decisão.",
        "bibliografia": [
-        "Womack, J. P., & Jones, D. T. (1996). Lean Thinking: Banish Waste and Create Wealth in Your Corporation. New York: Free Press.",
-        "Rother, M., & Shook, J. (1999). Learning to See: Value Stream Mapping to Add Value and Eliminate Muda. Cambridge: Lean Enterprise Institute.",
-        "Ohno, T. (1988). Toyota Production System: Beyond Large-Scale Production. New York: Productivity Press.",
-        "Liker, J. K. (2004). The Toyota Way: 14 Management Principles from the World's Greatest Manufacturer. New York: McGraw-Hill.",
-        "Bicheno, J., & Holweg, M. (2009). The Lean Toolbox: The Essential Guide to Lean Transformation. Buckingham: PICSIE Books.",
-        "Reinertsen, D. G. (2009). The Principles of Product Development Flow: Second Generation Lean Product Development. Redondo Beach: Celeritas Publishing.",
-        "Ries, E. (2011). The Lean Startup: How Today's Entrepreneurs Use Continuous Innovation to Create Radically Successful Businesses. New York: Crown Business.",
-        "Morgan, J. M., & Liker, J. K. (2006). The Toyota Product Development System: Integrating People, Process and Technology. New York: Productivity Press."
+        "PROJECT MANAGEMENT INSTITUTE. The Standard for Earned Value Management. Newtown Square: PMI, 2019.",
+        "INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO 21508:2026: Project, programme and portfolio management: Earned value management. 2. ed. Geneva: ISO, 2026.",
+        "VARGAS, Ricardo Viana. Análise de valor agregado: revolucionando o gerenciamento de prazos e custos. 7. ed. Rio de Janeiro: Brasport, 2018.",
+        "FLEMING, Quentin W.; KOPPELMAN, Joel M. Earned Value Project Management. 4. ed. Newtown Square: PMI, 2010.",
+        "ANBARI, Frank T. Earned value project management method and extensions. Project Management Journal, v. 34, n. 4, 2003.",
+        "LIPKE, Walt. Schedule is different. The Measurable News, 2003.",
+        "VANDEVOORDE, Stephan; VANHOUCKE, Mario. A comparison of different project duration forecasting methods using earned value metrics. International Journal of Project Management, v. 24, n. 4, p. 289-302, 2006.",
+        "SULAIMAN, Tamara; BARTON, Brent; Blackburn, Thomas. AgileEVM: earned value management in Scrum projects. In: AGILE Conference. IEEE, 2006. p. 7-16.",
+        "WARD, John; DANIEL, Elizabeth. Benefits Management: How to Increase the Business Value of Your IT Projects. 2. ed. Chichester: Wiley, 2012."
        ],
        "cargaHoraria": "10 horas"
       },
@@ -1515,9 +1507,9 @@
      }
     },
     {
-     "id": 23,
+     "id": 20,
      "numero": 22,
-     "nome": "Valor Agregado",
+     "nome": "Fluxo de Valor",
      "trilhaId": 3,
      "trilhaNome": "Projetos e Governança de Valor",
      "descricao": null,
@@ -1532,51 +1524,59 @@
      "isFeriado": false,
      "observacao": null,
      "docente": {
-      "nome": "Gino Terentim",
+      "nome": "Thiago Lima",
       "temFoto": true,
-      "linkedin": "https://www.linkedin.com/in/ginoterentim/"
+      "linkedin": "https://www.linkedin.com/in/thiago-lima-8b69012a/"
      },
      "ementa": {
       "status": "aprovada",
-      "nomeArquivo": "23-valor-agregado.pdf",
+      "nomeArquivo": "20-fluxo-de-valor.docx",
       "tipoArquivo": null,
       "uploadPor": null,
       "uploadData": null,
       "observacao": null,
       "conteudoEstruturado": {
-       "disciplina": "Valor Agregado",
+       "disciplina": "Fluxo de Valor",
        "trilha": "Projetos e Governança de Valor",
-       "docente": "Gino Terentim",
-       "resumo": "A disciplina aborda o Gerenciamento do Valor Agregado (EVM), integrando escopo, prazo e custo para antecipar desvios e projetar resultados em projetos. Os alunos aprendem a calcular índices de desempenho, utilizar métodos de estimativa e adaptar a técnica a cenários ágeis e tradicionais.",
-       "objetivoGeral": "Aplicar o Gerenciamento do Valor Agregado para medir o desempenho de projetos, projetar custo e prazo finais e recomendar decisões, relacionando a eficiência da execução aos benefícios e ao valor esperados pela organização.",
+       "docente": "Thiago Lima",
+       "resumo": "Esta disciplina aborda o fluxo de valor como um pilar estratégico para a criação e entrega de valor nas organizações. Explora o Lean Thinking, o Mapeamento do Fluxo de Valor (VSM) e a eliminação de desperdícios em diversos contextos, como manufatura, serviços, gestão de projetos e inovação. O objetivo é capacitar os alunos a otimizar processos e impulsionar a competitividade por meio de práticas lean.",
+       "objetivoGeral": "Compreender o fluxo de valor como mecanismo central de criação, entrega e captura de valor nas organizações, aplicando fundamentos do Lean Thinking para diagnosticar, otimizar e transformar processos em diversos contextos, incluindo manufatura, serviços, projetos e inovação.",
        "objetivosEspecificos": [
-        "Distinguir valor planejado, valor agregado e custo real, e explicar por que o gasto, isoladamente, não informa o avanço de um projeto.",
-        "Estruturar a linha de base integrada de escopo, prazo e custo e escolher regras de medição adequadas a cada tipo de entrega.",
-        "Calcular e interpretar variações e índices de desempenho de custo e de prazo.",
-        "Projetar o custo e o prazo finais, com a escolha justificada do método de estimativa.",
-        "Adaptar a técnica a projetos ágeis e híbridos e ao acompanhamento de programas, portfólios e operações.",
-        "Relacionar valor agregado, benefícios e valor percebido, reconhecendo o que a técnica mede e o que exige outros indicadores."
+        "compreender o fluxo de valor como processo estratégico de criação e entrega de valor ao cliente",
+        "aplicar o Mapeamento do Fluxo de Valor (VSM) para diagnosticar e redesenhar processos",
+        "identificar e eliminar desperdícios em operações de manufatura e serviços",
+        "implementar sistemas de fluxo contínuo e produção puxada orientados pela demanda real",
+        "aplicar os princípios lean à gestão de projetos, gerenciando o fluxo de trabalho com ferramentas visuais e reduzindo desperdícios no pipeline",
+        "mapear e otimizar o fluxo de valor no processo de inovação, reduzindo o time-to-market e eliminando desperdícios no funil de desenvolvimento",
+        "avaliar o impacto das iniciativas de melhoria operacional sobre a competitividade e a sustentabilidade do valor criado"
        ],
        "conteudoProgramatico": [
-        "Fundamentos: valor planejado (VP), valor agregado (VA) e custo real (CR); distinção entre valor agregado, valor adicionado e valor econômico agregado (EVA)",
-        "Linha de base de medição de desempenho: escopo, cronograma, orçamento e regras de medição do avanço",
-        "Análise de desempenho: variações de custo e de prazo, índices de desempenho (IDC e IDP) e leitura gerencial da curva S",
-        "Projeções: estimativa no término (ENT), estimativa para terminar (EPT), índice de desempenho para o término (IDPT) e prazo agregado (Earned Schedule)",
-        "Valor agregado em projetos ágeis e híbridos, programas, portfólios e operações",
-        "Da eficiência ao valor: limites da técnica, realização de benefícios e decisão de continuar, corrigir ou encerrar"
+        "Estudo aprofundado do fluxo de valor como mecanismo central de criação, entrega e captura de valor nas organizações.",
+        "Fundamentos conceituais do pensamento enxuto (Lean Thinking) e sua relação com eficiência operacional e vantagem competitiva.",
+        "Mapeamento do Fluxo de Valor (VSM) como instrumento de diagnóstico e transformação de processos.",
+        "Identificação e eliminação de desperdícios (muda, mura, muri).",
+        "Fluxo contínuo, sistemas puxados e nivelamento da produção.",
+        "Fluxo de valor em projetos e gestão do pipeline de trabalho.",
+        "Fluxo de valor no processo de inovação: desenvolvimento de produtos, redução do time-to-market e Lean Startup.",
+        "Gestão visual, indicadores de desempenho e melhoria contínua (kaizen).",
+        "Desafios da transformação lean em organizações complexas e ambientes de rápida mudança.",
+        "Abordagem / Framework: Lean Thinking",
+        "Abordagem / Framework: Value Stream Mapping (VSM)",
+        "Abordagem / Framework: Sistema Toyota de Produção (TPS)",
+        "Abordagem / Framework: Fluxo de Valor em Projetos (Lean Project Management)",
+        "Abordagem / Framework: Fluxo de Valor em Inovação"
        ],
-       "metodologia": "Aulas gravadas com conceitos e exemplos (2h), aula ao vivo para prática dos cálculos e discussão das decisões com o professor (3h) e atividades complementares: leitura da apostila e dos materiais (1h30) e resolução de quiz e estudo de caso (3h30).",
-       "avaliacao": "Média aritmética de três componentes de mesmo peso: participação nas aulas gravadas e ao vivo, quiz sobre os conceitos e estudo de caso em que o participante analisa o desempenho de um projeto, projeta custo e prazo finais e recomenda uma decisão.",
+       "metodologia": "A disciplina aborda temas como Lean Thinking, Value Stream Mapping (VSM), Sistema Toyota de Produção (TPS), Fluxo de Valor em Projetos e Fluxo de Valor em Inovação. Inclui também estudos de caso para discussão (Toyota, Embraer, 3M / Startups Lean) para aplicar os conceitos na prática. A metodologia de ensino envolve a exploração desses frameworks, discussões de casos e aplicação de ferramentas.",
+       "avaliacao": "A avaliação é composta por três ou quatro atividades avaliativas de mesmo peso, de acordo com a natureza da disciplina: assistir às aulas, responder ao quiz e realizar atividade individual, atividade em grupo ou ambas. A atividade em grupo pode ser realizada de forma assíncrona.",
        "bibliografia": [
-        "PROJECT MANAGEMENT INSTITUTE. The Standard for Earned Value Management. Newtown Square: PMI, 2019.",
-        "INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO 21508:2026: Project, programme and portfolio management: Earned value management. 2. ed. Geneva: ISO, 2026.",
-        "VARGAS, Ricardo Viana. Análise de valor agregado: revolucionando o gerenciamento de prazos e custos. 7. ed. Rio de Janeiro: Brasport, 2018.",
-        "FLEMING, Quentin W.; KOPPELMAN, Joel M. Earned Value Project Management. 4. ed. Newtown Square: PMI, 2010.",
-        "ANBARI, Frank T. Earned value project management method and extensions. Project Management Journal, v. 34, n. 4, 2003.",
-        "LIPKE, Walt. Schedule is different. The Measurable News, 2003.",
-        "VANDEVOORDE, Stephan; VANHOUCKE, Mario. A comparison of different project duration forecasting methods using earned value metrics. International Journal of Project Management, v. 24, n. 4, p. 289-302, 2006.",
-        "SULAIMAN, Tamara; BARTON, Brent; Blackburn, Thomas. AgileEVM: earned value management in Scrum projects. In: AGILE Conference. IEEE, 2006. p. 7-16.",
-        "WARD, John; DANIEL, Elizabeth. Benefits Management: How to Increase the Business Value of Your IT Projects. 2. ed. Chichester: Wiley, 2012."
+        "Womack, J. P., & Jones, D. T. (1996). Lean Thinking: Banish Waste and Create Wealth in Your Corporation. New York: Free Press.",
+        "Rother, M., & Shook, J. (1999). Learning to See: Value Stream Mapping to Add Value and Eliminate Muda. Cambridge: Lean Enterprise Institute.",
+        "Ohno, T. (1988). Toyota Production System: Beyond Large-Scale Production. New York: Productivity Press.",
+        "Liker, J. K. (2004). The Toyota Way: 14 Management Principles from the World's Greatest Manufacturer. New York: McGraw-Hill.",
+        "Bicheno, J., & Holweg, M. (2009). The Lean Toolbox: The Essential Guide to Lean Transformation. Buckingham: PICSIE Books.",
+        "Reinertsen, D. G. (2009). The Principles of Product Development Flow: Second Generation Lean Product Development. Redondo Beach: Celeritas Publishing.",
+        "Ries, E. (2011). The Lean Startup: How Today's Entrepreneurs Use Continuous Innovation to Create Radically Successful Businesses. New York: Crown Business.",
+        "Morgan, J. M., & Liker, J. K. (2006). The Toyota Product Development System: Integrating People, Process and Technology. New York: Productivity Press."
        ],
        "cargaHoraria": "10 horas"
       },

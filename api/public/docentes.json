@@ -1,7 +1,7 @@
 {
  "sucesso": true,
- "total": 19,
- "totalConfirmados": 19,
+ "total": 20,
+ "totalConfirmados": 20,
  "totalPendentes": 0,
  "dados": [
   {
@@ -110,10 +110,10 @@
      "dataAulaAoVivo": "08/12/2026"
     },
     {
-     "id": 23,
-     "nome": "Valor Agregado",
+     "id": 19,
+     "nome": "Cadeia de Valor",
      "trilhaNome": "Projetos e Governança de Valor",
-     "dataAulaAoVivo": "09/03/2027"
+     "dataAulaAoVivo": "12/01/2027"
     }
    ]
   },
@@ -146,12 +146,6 @@
      "nome": "Proposta de Valor",
      "trilhaNome": "Valor para Clientes, Usuários e Produtos",
      "dataAulaAoVivo": "01/09/2026"
-    },
-    {
-     "id": 19,
-     "nome": "Cadeia de Valor",
-     "trilhaNome": "Projetos e Governança de Valor",
-     "dataAulaAoVivo": "12/01/2027"
     }
    ]
   },
@@ -284,7 +278,7 @@
      "id": 20,
      "nome": "Fluxo de Valor",
      "trilhaNome": "Projetos e Governança de Valor",
-     "dataAulaAoVivo": "26/01/2027"
+     "dataAulaAoVivo": "09/03/2027"
     }
    ]
   },
@@ -330,6 +324,19 @@
      "nome": "Capital Intelectual",
      "trilhaNome": "Valor Humano e Organizacional",
      "dataAulaAoVivo": "21/09/2027"
+    }
+   ]
+  },
+  {
+   "nome": "Victor Rascop",
+   "temFoto": true,
+   "linkedin": null,
+   "disciplinas": [
+    {
+     "id": 23,
+     "nome": "Valor Agregado",
+     "trilhaNome": "Projetos e Governança de Valor",
+     "dataAulaAoVivo": "26/01/2027"
     }
    ]
   },
